@@ -116,20 +116,20 @@ const getCurrentTimePosition = () => {
 const getCurrentDayName = () => {
   const now = new Date();
   const jsDay = now.getDay(); // 0 = Sunday, 1 = Monday, etc.
-  
+
   // Convert JavaScript day index to our business week format
   // JS: 0=Sun, 1=Mon, 2=Tue, 3=Wed, 4=Thu, 5=Fri, 6=Sat
   // Our days: Mon, Tue, Wed, Thu, Fri, Sat, Sun
   const dayMap = [
-    "Sunday",    // JS 0 -> Our index 6
-    "Monday",    // JS 1 -> Our index 0  
-    "Tuesday",   // JS 2 -> Our index 1
+    "Sunday", // JS 0 -> Our index 6
+    "Monday", // JS 1 -> Our index 0
+    "Tuesday", // JS 2 -> Our index 1
     "Wednesday", // JS 3 -> Our index 2
-    "Thursday",  // JS 4 -> Our index 3
-    "Friday",    // JS 5 -> Our index 4
-    "Saturday",  // JS 6 -> Our index 5
+    "Thursday", // JS 4 -> Our index 3
+    "Friday", // JS 5 -> Our index 4
+    "Saturday", // JS 6 -> Our index 5
   ];
-  
+
   return dayMap[jsDay];
 };
 
@@ -214,7 +214,7 @@ const isEventPast = (event: EventType) => {
   };
 
   const eventDay = dayMap[event.day];
-  
+
   // Convert current JS day to our day numbering
   const jsDay = currentDay; // 0=Sun, 1=Mon, 2=Tue, 3=Wed, 4=Thu, 5=Fri, 6=Sat
   const ourCurrentDay = jsDay === 0 ? 6 : jsDay - 1; // Convert: 0->6, 1->0, 2->1, etc.
@@ -266,7 +266,7 @@ const isEventOngoing = (event: EventType) => {
   };
 
   const eventDay = dayMap[event.day];
-  
+
   // Convert current JS day to our day numbering
   const jsDay = currentDay; // 0=Sun, 1=Mon, 2=Tue, 3=Wed, 4=Thu, 5=Fri, 6=Sat
   const ourCurrentDay = jsDay === 0 ? 6 : jsDay - 1; // Convert: 0->6, 1->0, 2->1, etc.
@@ -356,17 +356,17 @@ const TimetableCalendar: React.FC<{
   const currentDayName = getCurrentDayName();
 
   return (
-    <div className="flex-1 bg-white rounded-xl shadow-sm p-4 overflow-x-auto">
+    <div className="flex-1 bg-white rounded-xl shadow-sm p-4">
       {/* Header Row */}
-      <div className="flex border-b border-neutral-200 mb-1">
-        <div className="w-20 flex-shrink-0"></div>
+      <div className="flex bg-neutral-600 text-white rounded-t-xl mb-1 -mx-4 -mt-4 px-4 pt-4">
+        <div className="w-20 flex-shrink-0 border-r border-neutral-500"></div>
         {days.map((day, index) => (
           <div
             key={day}
-            className={`flex-1 text-center font-bold py-3 text-sm text-neutral-700 ${
+            className={`flex-1 text-center font-medium py-3 text-sm cursor-pointer ${
               index > 0
-                ? "border-l border-dashed border-neutral-300"
-                : "border-l border-neutral-200"
+                ? "border-l border-neutral-500"
+                : "border-l border-neutral-600"
             }`}
           >
             {day}
@@ -375,9 +375,9 @@ const TimetableCalendar: React.FC<{
       </div>
 
       {/* Calendar Grid */}
-      <div className="flex relative">
+      <div className="flex relative bg-white">
         {/* Time Column */}
-        <div className="w-20 flex-shrink-0 relative">
+        <div className="w-20 flex-shrink-0 relative border-r border-neutral-300">
           {/* Current Time Line in Time Column */}
           {currentTimeData && (
             <div
@@ -412,15 +412,20 @@ const TimetableCalendar: React.FC<{
                   }`}
                 >
                   {/* Hour label */}
-                  <span className="text-xs text-neutral-500 font-medium leading-tight">
+                  <span className="text-xs text-neutral-500 font-medium leading-tight cursor-default">
                     {time}
                   </span>
 
                   {/* Half hour indicator line */}
-                  <div className="absolute inset-x-0 top-10 border-t border-dashed border-neutral-100"></div>
+                  <div 
+                    className="absolute inset-x-0 top-10 h-px"
+                    style={{
+                      backgroundImage: "repeating-linear-gradient(to right, transparent, transparent 8px, #f5f5f5 8px, #f5f5f5 16px)"
+                    }}
+                  ></div>
 
                   {/* Half hour label */}
-                  <span className="absolute top-10 right-2 text-[10px] text-neutral-400 font-normal leading-tight transform -translate-y-1/2">
+                  <span className="cursor-default absolute top-10 right-2 text-[10px] text-neutral-400 font-normal leading-tight transform -translate-y-1/2">
                     {halfHourTime}
                   </span>
                 </div>
@@ -467,7 +472,12 @@ const TimetableCalendar: React.FC<{
                     }`}
                   >
                     {/* Half hour indicator line */}
-                    <div className="absolute inset-x-0 top-10 border-t border-dashed border-neutral-200"></div>
+                    <div 
+                      className="absolute inset-x-0 top-10 h-px"
+                      style={{
+                        backgroundImage: "repeating-linear-gradient(to right, transparent, transparent 8px, #e5e5e5 8px, #e5e5e5 16px)"
+                      }}
+                    ></div>
                   </div>
                 </div>
               ))}
@@ -500,7 +510,8 @@ const TimetableCalendar: React.FC<{
                       e.currentTarget.style.zIndex = "100";
                     }}
                     onMouseLeave={(e) => {
-                      e.currentTarget.style.zIndex = positioning.zIndex.toString();
+                      e.currentTarget.style.zIndex =
+                        positioning.zIndex.toString();
                     }}
                     onClick={() => onEventClick(event)}
                   >

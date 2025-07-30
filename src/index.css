@@ -26,11 +26,13 @@
   
   --color-success: #16a34a;        /* Green 600 - Success states */
   --color-success-light: #22c55e;  /* Green 500 - Light success */
+  --color-success-opacity: #22c55e11;  /* Green 500 - Light success */
   --color-warning: #d97706;        /* Amber 600 - Warning states */
   --color-warning-light: #f59e0b;  /* Amber 500 - Light warning */
   --color-error: #dc2626;          /* Red 600 - Error states */
   --color-error-light: #ef4444;    /* Red 500 - Light error */
-  
+  --color-error-opacity: #ef444411;    /* Red 500 - Light error */
+
   --color-surface: #ffffff;        /* Clean white surface */
   --color-surface-hover: #fafafa;  /* Gentle hover state */
   --color-background: #fafafa;     /* Warm white background */

@@ -1,0 +1,193 @@
+import React, { useState } from "react";
+import { Search, Filter, Download, Bell } from "lucide-react";
+import TimetableCalendar from "../components/TimetableCalendar";
+import TimetableFilter from "../components/TimetableFilter";
+import TimetableEventDetails from "../components/TimetableEventDetails";
+
+const mockEvents = [
+  {
+    id: 1,
+    title: "Networking Basics",
+    day: "Monday",
+    start: "9:00 AM",
+    end: "10:30 AM",
+    location: "LT-A",
+    lecturer: "Dr. Pradeep Kalansooriya",
+    type: "Lecture",
+    // color: "bg-gray-500",
+    icon: "image",
+  },
+  {
+    id: 2,
+    title: "Database Systems",
+    day: "Wednesday",
+    start: "10:45 AM",
+    end: "12:15 PM",
+    location: "LT-B",
+    lecturer: "Prof. Nimal Perera",
+    type: "Lecture",
+    // color: "bg-blue-200",
+    icon: "image",
+  },
+  {
+    id: 3,
+    title: "Database Systems",
+    day: "Wednesday",
+    start: "2:30 PM",
+    end: "4:00 PM",
+    location: "LT-B",
+    lecturer: "Prof. Nimal Perera",
+    type: "Lecture",
+    // color: "bg-blue-200",
+    icon: "image",
+  },
+  {
+    id: 4,
+    title: "Software Engineering",
+    day: "Thursday",
+    start: "1:00 PM",
+    end: "2:30 PM",
+    location: "LT-C",
+    lecturer: "Ms. Sanduni Silva",
+    type: "Lecture",
+    // color: "bg-blue-600",
+    icon: "image",
+  },
+  {
+    id: 5,
+    title: "Operating Systems",
+    day: "Saturday",
+    start: "8:00 AM",
+    end: "9:30 AM",
+    location: "LT-D",
+    lecturer: "Dr. Chamara Jayasuriya",
+    type: "Lecture",
+    // color: "bg-green-400",
+    icon: "image",
+  },
+  {
+    id: 6,
+    title: "Web Development",
+    day: "Tuesday",
+    start: "2:45 PM",
+    end: "4:00 PM",
+    location: "LT-E",
+    lecturer: "Mr. Kasun Fernando",
+    type: "Practical",
+    // color: "bg-purple-400",
+    icon: "image",
+  },
+  {
+    id: 7,
+    title: "Data Structures",
+    day: "Friday",
+    start: "11:00 AM",
+    end: "12:30 PM",
+    location: "LT-F",
+    lecturer: "Dr. Samanthi Wickramasinghe",
+    type: "Lecture",
+    // color: "bg-orange-400",
+    icon: "image",
+  },
+  {
+    id: 8,
+    title: "Machine Learning",
+    day: "Friday",
+    start: "12:00 PM",
+    end: "1:30 PM",
+    location: "LT-F",
+    lecturer: "Dr. Samanthi Wickramasinghe",
+    type: "Lecture",
+    // color: "bg-purple-400",
+    icon: "image",
+  },
+  {
+    id: 9,
+    title: "Advanced Algorithms",
+    day: "Friday",
+    start: "12:15 PM",
+    end: "3:30 PM",
+    location: "LT-F",
+    lecturer: "Dr. Samanthi Wickramasinghe",
+    type: "Lecture",
+    // color: "bg-purple-400",
+    icon: "image",
+  },
+];
+
+// ================== TimetablePage Component START ==================
+const TimetablePage: React.FC = () => {
+  const [showFilter, setShowFilter] = useState(false);
+  const [selectedEvent, setSelectedEvent] = useState<
+    (typeof mockEvents)[0] | null
+  >(null);
+
+  return (
+    <div className="w-full h-full p-6">
+      {/* ===== Header Section START ===== */}
+      <div className="mb-6">
+        {/* First Row: Search Box and Notification Icon */}
+        <div className="flex justify-between items-center mb-4">
+          <div className="relative flex-1 mr-4">
+            <Search
+              size={20}
+              className="absolute left-3 top-1/2 transform -translate-y-1/2 text-neutral-400"
+            />
+            <input
+              type="text"
+              className="w-full bg-neutral-100 border-none pl-10 pr-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:bg-surface transition-all"
+              placeholder="Search"
+            />
+          </div>
+          <button className="text-neutral-400 hover:text-primary transition-colors">
+            <Bell size={24} />
+          </button>
+        </div>
+
+        {/* Second Row: Title and Buttons */}
+        <div className="flex justify-between items-center">
+          <h2 className="text-3xl font-bold text-neutral-800">Timetable</h2>
+          <div className="flex items-center space-x-3">
+            <button
+              className="flex items-center px-6 py-3 bg-neutral-600 text-white rounded-lg hover:bg-neutral-700 transition-colors"
+              onClick={() => setShowFilter((p) => !p)}
+            >
+              <Filter className="mr-2" size={16} />
+              Filter
+            </button>
+            <button className="flex items-center px-6 py-3 bg-primary text-white rounded-lg hover:bg-primary-light transition-colors">
+              <Download className="mr-2" size={16} />
+              Download
+            </button>
+          </div>
+        </div>
+      </div>
+      {/* ===== Header Section END ===== */}
+
+      {/* ===== Filter Section START ===== */}
+      {showFilter && (
+        <div className="mb-6">
+          <TimetableFilter onClose={() => setShowFilter(false)} />
+        </div>
+      )}
+      {/* ===== Filter Section END ===== */}
+
+      {/* ===== Main Content Section START ===== */}
+      <div className="flex gap-6">
+        <TimetableCalendar
+          events={mockEvents}
+          onEventClick={setSelectedEvent}
+        />
+        {selectedEvent && (
+          <TimetableEventDetails
+            event={selectedEvent}
+            onClose={() => setSelectedEvent(null)}
+          />
+        )}
+      </div>
+      {/* ===== Main Content Section END ===== */}
+    </div>
+  );
+};
+
+export default TimetablePage;

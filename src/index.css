@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+@theme {
+  /* Blue-600 Primary Color Theme */
+  --color-primary: #2563eb;        /* Blue 600 - Main primary color */
+  --color-primary-light: #3b82f6;  /* Blue 500 - Light primary */
+  --color-primary-dark: #1d4ed8;   /* Blue 700 - Dark primary */
+  
+  --color-secondary: #1e40af;      /* Blue 800 - Deep secondary */
+  --color-secondary-light: #3b82f6; /* Blue 500 - Light secondary */
+  --color-secondary-dark: #1e3a8a; /* Blue 900 - Dark secondary */
+  
+  --color-accent: #0ea5e9;         /* Sky 500 - Complementary accent */
+  --color-accent-light: #38bdf8;   /* Sky 400 - Light accent */
+  
+  --color-neutral-50: #fafafa;     /* Pure white with warmth */
+  --color-neutral-100: #f5f5f5;    /* Soft gray background */
+  --color-neutral-200: #e5e5e5;    /* Gentle border */
+  --color-neutral-300: #d4d4d4;    /* Subtle divider */
+  --color-neutral-400: #a3a3a3;    /* Muted text */
+  --color-neutral-500: #737373;    /* Balanced text */
+  --color-neutral-600: #525252;    /* Dark text */
+  --color-neutral-700: #404040;    /* Rich text */
+  --color-neutral-800: #262626;    /* Deep text */
+  --color-neutral-900: #171717;    /* Pure dark */
+  
+  --color-success: #16a34a;        /* Green 600 - Success states */
+  --color-success-light: #22c55e;  /* Green 500 - Light success */
+  --color-warning: #d97706;        /* Amber 600 - Warning states */
+  --color-warning-light: #f59e0b;  /* Amber 500 - Light warning */
+  --color-error: #dc2626;          /* Red 600 - Error states */
+  --color-error-light: #ef4444;    /* Red 500 - Light error */
+  
+  --color-surface: #ffffff;        /* Clean white surface */
+  --color-surface-hover: #fafafa;  /* Gentle hover state */
+  --color-background: #fafafa;     /* Warm white background */
+}

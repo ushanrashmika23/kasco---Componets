@@ -1,0 +1,35 @@
+@theme {
+  /* Modern Minimal Color Palette */
+  --color-primary: #2563eb;        /* Blue 600 - Primary brand color */
+  --color-primary-light: #3b82f6;  /* Blue 500 - Lighter primary */
+  --color-primary-dark: #1d4ed8;   /* Blue 700 - Darker primary */
+  
+  --color-secondary: #6366f1;      /* Indigo 500 - Secondary accent */
+  --color-secondary-light: #818cf8; /* Indigo 400 - Lighter secondary */
+  --color-secondary-dark: #4f46e5; /* Indigo 600 - Darker secondary */
+  
+  --color-accent: #06b6d4;         /* Cyan 500 - Accent color */
+  --color-accent-light: #22d3ee;   /* Cyan 400 - Lighter accent */
+  
+  --color-neutral-50: #f8fafc;     /* Very light gray */
+  --color-neutral-100: #f1f5f9;    /* Light gray background */
+  --color-neutral-200: #e2e8f0;    /* Border color */
+  --color-neutral-300: #cbd5e1;    /* Divider color */
+  --color-neutral-400: #94a3b8;    /* Muted text */
+  --color-neutral-500: #64748b;    /* Regular text */
+  --color-neutral-600: #475569;    /* Dark text */
+  --color-neutral-700: #334155;    /* Darker text */
+  --color-neutral-800: #1e293b;    /* Very dark text */
+  --color-neutral-900: #0f172a;    /* Black text */
+  
+  --color-success: #10b981;        /* Green 500 - Success states */
+  --color-success-light: #34d399;  /* Green 400 - Light success */
+  --color-warning: #f59e0b;        /* Amber 500 - Warning states */
+  --color-warning-light: #fbbf24;  /* Amber 400 - Light warning */
+  --color-error: #ef4444;          /* Red 500 - Error states */
+  --color-error-light: #f87171;    /* Red 400 - Light error */
+  
+  --color-surface: #ffffff;        /* White surface */
+  --color-surface-hover: #f8fafc;  /* Light hover state */
+  --color-background: #f8fafc;     /* Page background */
+}

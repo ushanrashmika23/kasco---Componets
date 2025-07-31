@@ -13,6 +13,8 @@ interface SidebarProps {
   setActivePage: (page: "timetable" | "workforce") => void;
   isMinimized: boolean;
   setIsMinimized: (minimized: boolean) => void;
+  isOpen: boolean;
+  setIsOpen: (open: boolean) => void;
 }
 
 const Sidebar: React.FC<SidebarProps> = ({
@@ -20,12 +22,15 @@ const Sidebar: React.FC<SidebarProps> = ({
   setActivePage,
   isMinimized,
   setIsMinimized,
+  isOpen,
 }) => {
   return (
     <aside
       className={`flex flex-col ${
         isMinimized ? "w-16" : "w-64"
-      } bg-surface h-screen py-6 fixed left-0 top-0 overflow-hidden border-r border-neutral-200 shadow-sm transition-all duration-300`}
+      } bg-surface h-screen py-6 fixed left-0 top-0 overflow-hidden border-r border-neutral-200 shadow-sm transition-all duration-300 z-50 ${
+        isOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
+      }`}
     >
       <div
         className={`flex items-center ${

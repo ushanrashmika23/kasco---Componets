@@ -10,51 +10,6 @@ const days = [
   "Saturday",
   "Sunday",
 ];
-// Helper function to calculate event position and height
-
-// Helper function to check if two events overlap
-const eventsOverlap = (event1: EventType, event2: EventType) => {
-  const start1 = timeToMinutes(event1.start);
-  const end1 = timeToMinutes(event1.end);
-  const start2 = timeToMinutes(event2.start);
-  const end2 = timeToMinutes(event2.end);
-
-  return start1 < end2 && start2 < end1;
-};
-
-// Helper function to calculate overlap positioning for events in a day
-const calculateEventPositioning = (dayEvents: EventType[]) => {
-  const eventPositions: {
-    [key: number]: { width: string; left: string; zIndex: number };
-  } = {};
-
-  // Sort events by start time
-  const sortedEvents = [...dayEvents].sort(
-    (a, b) => timeToMinutes(a.start) - timeToMinutes(b.start)
-  );
-
-  sortedEvents.forEach((event, index) => {
-    let overlapCount = 0;
-
-    // Count how many previous events this event overlaps with
-    for (let i = 0; i < index; i++) {
-      if (eventsOverlap(event, sortedEvents[i])) {
-        overlapCount++;
-      }
-    }
-
-    // Calculate width reduction (20px per overlap)
-    const widthReduction = overlapCount * 20;
-
-    eventPositions[event.id] = {
-      width: `calc(100% - ${8 + widthReduction}px)`, // 8px is the original left-1 right-1 margin
-      left: `4px`, // Keep all events aligned to the left
-      zIndex: 10 + overlapCount,
-    };
-  });
-
-  return eventPositions;
-};
 
 const times = [
   "8:00 AM",
@@ -174,6 +129,50 @@ const timeToMinutes = (timeStr: string): number => {
   // Calculate minutes from 8:00 AM (480 minutes from midnight)
   const totalMinutes = totalHours * 60 + minutes;
   return totalMinutes - 480; // 8:00 AM = 480 minutes from midnight
+};
+
+// Helper function to check if two events overlap
+const eventsOverlap = (event1: EventType, event2: EventType) => {
+  const start1 = timeToMinutes(event1.start);
+  const end1 = timeToMinutes(event1.end);
+  const start2 = timeToMinutes(event2.start);
+  const end2 = timeToMinutes(event2.end);
+
+  return start1 < end2 && start2 < end1;
+};
+
+// Helper function to calculate overlap positioning for events in a day
+const calculateEventPositioning = (dayEvents: EventType[]) => {
+  const eventPositions: {
+    [key: number]: { width: string; left: string; zIndex: number };
+  } = {};
+
+  // Sort events by start time
+  const sortedEvents = [...dayEvents].sort(
+    (a, b) => timeToMinutes(a.start) - timeToMinutes(b.start)
+  );
+
+  sortedEvents.forEach((event, index) => {
+    let overlapCount = 0;
+
+    // Count how many previous events this event overlaps with
+    for (let i = 0; i < index; i++) {
+      if (eventsOverlap(event, sortedEvents[i])) {
+        overlapCount++;
+      }
+    }
+
+    // Calculate width reduction (20px per overlap)
+    const widthReduction = overlapCount * 20;
+
+    eventPositions[event.id] = {
+      width: `calc(100% - ${8 + widthReduction}px)`, // 8px is the original left-1 right-1 margin
+      left: `4px`, // Keep all events aligned to the left
+      zIndex: 10 + overlapCount,
+    };
+  });
+
+  return eventPositions;
 };
 
 // Helper function to calculate event position and height
@@ -356,23 +355,26 @@ const TimetableCalendar: React.FC<{
   const currentDayName = getCurrentDayName();
 
   return (
-    <div className="flex-1 bg-white rounded-xl shadow-sm p-4">
-      {/* Header Row */}
-      <div className="flex bg-neutral-600 text-white rounded-t-xl mb-1 -mx-4 -mt-4 px-4 pt-4">
-        <div className="w-20 flex-shrink-0 border-r border-neutral-500"></div>
-        {days.map((day, index) => (
-          <div
-            key={day}
-            className={`flex-1 text-center font-medium py-3 text-sm cursor-pointer ${
-              index > 0
-                ? "border-l border-neutral-500"
-                : "border-l border-neutral-600"
-            }`}
-          >
-            {day}
+    <div className="bg-white rounded-xl shadow-sm overflow-hidden">
+      {/* Scrollable container */}
+      <div className="overflow-x-auto">
+        <div className="min-w-[800px] p-4">
+          {/* Header Row */}
+          <div className="flex bg-neutral-600 text-white rounded-t-xl mb-1 -mx-4 -mt-4 px-4 pt-4">
+            <div className="w-20 flex-shrink-0 border-r border-neutral-500"></div>
+            {days.map((day, index) => (
+              <div
+                key={day}
+                className={`flex-1 min-w-28 text-center font-medium py-3 text-sm cursor-pointer ${
+                  index > 0
+                    ? "border-l border-neutral-500"
+                    : "border-l border-neutral-600"
+                }`}
+              >
+                {day}
+              </div>
+            ))}
           </div>
-        ))}
-      </div>
 
       {/* Calendar Grid */}
       <div className="flex relative bg-white">
@@ -569,6 +571,8 @@ const TimetableCalendar: React.FC<{
             </div>
           );
         })}
+          </div>
+        </div>
       </div>
     </div>
   );

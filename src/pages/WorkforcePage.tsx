@@ -243,7 +243,11 @@ const mockStaff: StaffMember[] = [
   },
 ];
 
-const WorkforcePage: React.FC = () => {
+interface WorkforcePageProps {
+  onMenuClick: () => void;
+}
+
+const WorkforcePage: React.FC<WorkforcePageProps> = ({ onMenuClick }) => {
   const [showFilter, setShowFilter] = useState(false);
 
   return (

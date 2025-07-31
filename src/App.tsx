@@ -8,6 +8,7 @@ function App() {
     "timetable"
   );
   const [sidebarMinimized, setSidebarMinimized] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   return (
     <div className="min-h-screen bg-background">
@@ -16,9 +17,32 @@ function App() {
         setActivePage={setActivePage}
         isMinimized={sidebarMinimized}
         setIsMinimized={setSidebarMinimized}
+        isOpen={sidebarOpen}
+        setIsOpen={setSidebarOpen}
       />
-      <div className={`transition-all duration-300 ${sidebarMinimized ? 'ml-16' : 'ml-64'}`}>
-        {activePage === "timetable" ? <TimetablePage /> : <WorkforcePage />}
+      
+      {/* Mobile overlay */}
+      {sidebarOpen && (
+        <div 
+          className="fixed inset-0 bg-black/50 z-40 lg:hidden"
+          onClick={() => setSidebarOpen(false)}
+        />
+      )}
+      
+      <div className={`transition-all duration-300 ${
+        sidebarMinimized 
+          ? 'lg:ml-16' 
+          : 'lg:ml-64'
+      } ml-0`}>
+        {activePage === "timetable" ? (
+          <TimetablePage 
+            onMenuClick={() => setSidebarOpen(true)}
+          />
+        ) : (
+          <WorkforcePage 
+            onMenuClick={() => setSidebarOpen(true)}
+          />
+        )}
       </div>
     </div>
   );

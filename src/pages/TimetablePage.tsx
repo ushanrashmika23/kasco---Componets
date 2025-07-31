@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Search, Filter, Download, Bell } from "lucide-react";
+import { Search, Filter, Download, Bell, Menu } from "lucide-react";
 import TimetableCalendar from "../components/TimetableCalendar";
 import TimetableFilter from "../components/TimetableFilter";
 import TimetableEventDetails from "../components/TimetableEventDetails";
@@ -228,28 +228,47 @@ const mockEvents = [
 ];
 
 // ================== TimetablePage Component START ==================
-const TimetablePage: React.FC = () => {
+interface TimetablePageProps {
+  onMenuClick: () => void;
+}
+
+const TimetablePage: React.FC<TimetablePageProps> = ({ onMenuClick }) => {
   const [showFilter, setShowFilter] = useState(false);
   const [selectedEvent, setSelectedEvent] = useState<
     (typeof mockEvents)[0] | null
   >(null);
 
   return (
-    <div className="w-full h-full p-6">
+    <div className="w-full h-full p-4 lg:p-6">
       {/* ===== Header Section START ===== */}
       <div className="mb-6">
-        {/* First Row: Search Box and Notification Icon */}
+        {/* First Row: Menu Button, Search Box and Notification Icon */}
         <div className="flex justify-between items-center mb-4">
-          <div className="relative flex-1 mr-4">
-            <Search
-              size={20}
-              className="absolute left-3 top-1/2 transform -translate-y-1/2 text-neutral-400"
-            />
-            <input
-              type="text"
-              className="w-full bg-neutral-100 border-none pl-10 pr-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:bg-surface transition-all"
-              placeholder="Search"
-            />
+          <div className="flex items-center flex-1">
+            {/* Mobile menu button */}
+            <button
+              className="lg:hidden mr-4 p-2 rounded-lg hover:bg-neutral-100 transition-colors"
+              onClick={onMenuClick}
+            >
+              <Menu size={24} className="text-neutral-600" />
+            </button>
+            
+            {/* Search - Full on desktop, icon only on mobile */}
+            <div className="relative flex-1 mr-4">
+              <Search
+                size={20}
+                className="absolute left-3 top-1/2 transform -translate-y-1/2 text-neutral-400"
+              />
+              <input
+                type="text"
+                className="w-full bg-neutral-100 border-none pl-10 pr-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:bg-surface transition-all hidden sm:block"
+                placeholder="Search"
+              />
+              {/* Mobile search icon only */}
+              <button className="sm:hidden p-3 bg-neutral-100 rounded-lg">
+                <Search size={20} className="text-neutral-400" />
+              </button>
+            </div>
           </div>
           <button className="text-neutral-400 hover:text-primary transition-colors">
             <Bell size={24} />
@@ -257,19 +276,19 @@ const TimetablePage: React.FC = () => {
         </div>
 
         {/* Second Row: Title and Buttons */}
-        <div className="flex justify-between items-center">
+        <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
           <h2 className="text-3xl font-bold text-neutral-800">Timetable</h2>
           <div className="flex items-center space-x-3">
             <button
-              className="flex items-center px-6 py-3 bg-neutral-600 text-white rounded-lg hover:bg-neutral-700 transition-colors"
+              className="flex items-center px-4 sm:px-6 py-3 bg-neutral-600 text-white rounded-lg hover:bg-neutral-700 transition-colors text-sm sm:text-base"
               onClick={() => setShowFilter((p) => !p)}
             >
               <Filter className="mr-2" size={16} />
-              Filter
+              <span className="hidden sm:inline">Filter</span>
             </button>
-            <button className="flex items-center px-6 py-3 bg-primary text-white rounded-lg hover:bg-primary-light transition-colors">
+            <button className="flex items-center px-4 sm:px-6 py-3 bg-primary text-white rounded-lg hover:bg-primary-light transition-colors text-sm sm:text-base">
               <Download className="mr-2" size={16} />
-              Download
+              <span className="hidden sm:inline">Download</span>
             </button>
           </div>
         </div>
@@ -285,18 +304,34 @@ const TimetablePage: React.FC = () => {
       {/* ===== Filter Section END ===== */}
 
       {/* ===== Main Content Section START ===== */}
-      <div className="flex gap-6">
-        <TimetableCalendar
-          events={mockEvents}
-          onEventClick={setSelectedEvent}
-        />
+      <div className="flex flex-col lg:flex-row gap-6">
+        <div className="flex-1 min-w-0 overflow-hidden">
+          <TimetableCalendar
+            events={mockEvents}
+            onEventClick={setSelectedEvent}
+          />
+        </div>
+        {/* Desktop event details sidebar */}
         {selectedEvent && (
+          <div className="hidden lg:block flex-shrink-0">
+            <TimetableEventDetails
+              event={selectedEvent}
+              onClose={() => setSelectedEvent(null)}
+            />
+          </div>
+        )}
+      </div>
+      
+      {/* Mobile Event Details Modal - Slide up from bottom */}
+      {selectedEvent && (
+        <div className="lg:hidden">
           <TimetableEventDetails
             event={selectedEvent}
             onClose={() => setSelectedEvent(null)}
+            isMobile={true}
           />
-        )}
-      </div>
+        </div>
+      )}
       {/* ===== Main Content Section END ===== */}
     </div>
   );

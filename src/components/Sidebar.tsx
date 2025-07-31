@@ -3,9 +3,9 @@ import {
   Calendar,
   Users,
   Menu,
-  HelpCircle,
-  Settings,
-  LogOut,
+  // HelpCircle,
+  // Settings,
+  // LogOut,
 } from "lucide-react";
 
 interface SidebarProps {
@@ -53,7 +53,7 @@ const Sidebar: React.FC<SidebarProps> = ({
             <button
               className={`flex items-center w-full ${
                 isMinimized ? "px-2 py-3 justify-center" : "px-4 py-3"
-              } text-left rounded-lg border border-transparent cursor-pointer ${
+              } text-left rounded-lg cursor-pointer border border-transparent transition-colors duration-150 ${
                 activePage === "timetable"
                   ? "bg-primary text-white shadow-sm"
                   : "hover:bg-primary/10 hover:border-primary/20 text-neutral-700 hover:text-primary"
@@ -69,7 +69,7 @@ const Sidebar: React.FC<SidebarProps> = ({
             <button
               className={`flex items-center w-full ${
                 isMinimized ? "px-2 py-3 justify-center" : "px-4 py-3"
-              } text-left rounded-lg border border-transparent cursor-pointer ${
+              } text-left rounded-lg cursor-pointer border border-transparent transition-colors duration-150 ${
                 activePage === "workforce"
                   ? "bg-primary text-white shadow-sm"
                   : "hover:bg-primary/10 hover:border-primary/20 text-neutral-700 hover:text-primary"
@@ -87,17 +87,17 @@ const Sidebar: React.FC<SidebarProps> = ({
         <button
           className={`flex items-center w-full ${
             isMinimized ? "px-2 py-3 justify-center" : "px-4 py-3"
-          } text-left rounded-lg border border-transparent text-neutral-600 hover:text-primary hover:bg-primary/10 hover:border-primary/20 cursor-pointer`}
+          } text-left rounded-lg text-neutral-600 hover:text-primary hover:bg-primary/10 border border-transparent hover:border-primary/20 transition-colors duration-150 cursor-pointer`}
           onClick={() => setIsMinimized(!isMinimized)}
           title={isMinimized ? "Expand sidebar" : "Minimize sidebar"}
         >
           <Menu className={isMinimized ? "" : "mr-3"} size={20} />
           {!isMinimized && "Mini bar"}
         </button>
-        <button
+        {/* <button
           className={`flex items-center w-full ${
             isMinimized ? "px-2 py-3 justify-center" : "px-4 py-3"
-          } text-left rounded-lg border border-transparent text-neutral-600 hover:text-primary hover:bg-primary/10 hover:border-primary/20 cursor-pointer`}
+          } text-left rounded-lg text-neutral-600 hover:text-primary hover:bg-primary/10 border border-transparent hover:border-primary/20 transition-colors duration-150 cursor-pointer`}
           title={isMinimized ? "Help center" : ""}
         >
           <HelpCircle className={isMinimized ? "" : "mr-3"} size={20} />
@@ -106,7 +106,7 @@ const Sidebar: React.FC<SidebarProps> = ({
         <button
           className={`flex items-center w-full ${
             isMinimized ? "px-2 py-3 justify-center" : "px-4 py-3"
-          } text-left rounded-lg border border-transparent text-neutral-600 hover:text-primary hover:bg-primary/10 hover:border-primary/20 cursor-pointer`}
+          } text-left rounded-lg text-neutral-600 hover:text-primary hover:bg-primary/10 border border-transparent hover:border-primary/20 transition-colors duration-150 cursor-pointer`}
           title={isMinimized ? "Settings" : ""}
         >
           <Settings className={isMinimized ? "" : "mr-3"} size={20} />
@@ -115,12 +115,12 @@ const Sidebar: React.FC<SidebarProps> = ({
         <button
           className={`flex items-center w-full ${
             isMinimized ? "px-2 py-3 justify-center" : "px-4 py-3"
-          } text-left rounded-lg border border-transparent text-error hover:text-error hover:bg-error/10 hover:border-error/20 mt-4 cursor-pointer`}
+          } text-left rounded-lg text-error hover:text-error hover:bg-error/10 border border-transparent hover:border-error/20 transition-colors duration-150 mt-4 cursor-pointer`}
           title={isMinimized ? "Sign out" : ""}
         >
           <LogOut className={isMinimized ? "" : "mr-3"} size={20} />
           {!isMinimized && "Sign out"}
-        </button>
+        </button> */}
       </div>
     </aside>
   );

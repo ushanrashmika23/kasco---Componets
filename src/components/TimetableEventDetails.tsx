@@ -19,11 +19,11 @@ const TimetableEventDetails: React.FC<Props> = ({ event, onClose, isMobile = fal
     return (
       <>
         {/* Mobile Overlay */}
-        <div 
+        <div
           className="fixed inset-0 bg-black/50 z-50"
           onClick={onClose}
         />
-        
+
         {/* Mobile slide-up modal */}
         <div className="fixed inset-x-0 bottom-0 z-50 transform translate-y-0 transition-transform duration-300 ease-in-out animate-in slide-in-from-bottom">
           <div className="bg-white rounded-t-3xl shadow-2xl border-t border-neutral-200 max-h-[80vh] overflow-hidden">
@@ -31,7 +31,7 @@ const TimetableEventDetails: React.FC<Props> = ({ event, onClose, isMobile = fal
             <div className="flex justify-center pt-3 pb-2">
               <div className="w-12 h-1 bg-neutral-300 rounded-full"></div>
             </div>
-            
+
             {/* Header */}
             <div className="bg-gradient-to-br from-primary via-primary-light to-secondary p-6 text-white relative mx-4 rounded-2xl mb-4">
               <button
@@ -96,7 +96,7 @@ const TimetableEventDetails: React.FC<Props> = ({ event, onClose, isMobile = fal
                 </div>
               </div>
             </div>
-            
+
             {/* Safe area for mobile */}
             <div className="h-8"></div>
           </div>
@@ -106,9 +106,9 @@ const TimetableEventDetails: React.FC<Props> = ({ event, onClose, isMobile = fal
   }
 
   return (
-    <div className="w-80 bg-white rounded-xl shadow-lg border border-neutral-200 overflow-hidden">
+    <div className="w-full h-full flex flex-col bg-white rounded-xl shadow-lg border border-neutral-200 overflow-hidden">
       {/* Header */}
-      <div className="bg-gradient-to-br from-primary via-primary-light to-secondary p-6 text-white relative">
+      <div className="bg-gradient-to-br from-primary via-primary-light to-secondary p-6 text-white relative flex-shrink-0">
         <button
           className="absolute top-4 right-4 p-2 rounded-full hover:bg-white/20 transition-all duration-200"
           onClick={onClose}
@@ -130,7 +130,7 @@ const TimetableEventDetails: React.FC<Props> = ({ event, onClose, isMobile = fal
       </div>
 
       {/* Content */}
-      <div className="p-6 space-y-3">
+      <div className="flex-1 min-h-0 p-6 space-y-3 overflow-y-auto">
         <div className="flex items-center p-4 bg-surface rounded-xl border border-neutral-100 hover:shadow-sm transition-all duration-200 cursor-pointer">
           <div className="flex-shrink-0 w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center">
             <Clock size={20} className="text-blue-600" />

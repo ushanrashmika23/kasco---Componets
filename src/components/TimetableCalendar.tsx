@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { BookOpen, Monitor, Users, Clock, MapPin } from "lucide-react";
 
 const days = [
@@ -24,48 +24,6 @@ const times = [
   // "5:00 PM",
   // "6:00 PM",
 ];
-
-// Helper function to get current time position and state
-const getCurrentTimePosition = () => {
-  const now = new Date();
-  const hours = now.getHours();
-  const minutes = now.getMinutes();
-
-  // Each hour slot is 80px (h-20), so each minute is 80/60 = 1.333px
-  const pixelsPerMinute = 80 / 60;
-
-  // Active hours: 8 AM - 4 PM (show red moving line)
-  if (hours >= 8 && hours < 16) {
-    const currentMinutes = hours * 60 + minutes - 480; // 8:00 AM = 480 minutes from midnight
-    const topOffset = currentMinutes * pixelsPerMinute;
-    return {
-      position: topOffset,
-      color: "red",
-      isActive: true,
-    };
-  }
-
-  // After 4 PM until midnight (show muted line near 4 PM position)
-  if (hours >= 16 && hours < 24) {
-    const fourPMPosition = 9 * 80; // 9 hours × 80px per hour = 720px (near end of calendar)
-    return {
-      position: fourPMPosition + 5, // Just after the last time slot border
-      color: "muted",
-      isActive: false,
-    };
-  }
-
-  // After midnight until 8 AM (show muted line near 8 AM position)
-  if (hours >= 0 && hours < 8) {
-    return {
-      position: -5, // Just before the first time slot (above 8 AM)
-      color: "muted",
-      isActive: false,
-    };
-  }
-
-  return null;
-};
 
 // Helper function to get current day name
 const getCurrentDayName = () => {
@@ -351,6 +309,50 @@ const TimetableCalendar: React.FC<{
   events: EventType[];
   onEventClick: (event: EventType) => void;
 }> = ({ events, onEventClick }) => {
+  const [currentTime, setCurrentTime] = useState(new Date());
+  
+  // Update current time every minute
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentTime(new Date());
+    }, 60000); // Update every minute
+
+    return () => clearInterval(timer);
+  }, []);
+
+  // Helper function to get current time position and state
+  const getCurrentTimePosition = () => {
+    const now = currentTime; // Use state-managed current time
+    const hours = now.getHours();
+    const minutes = now.getMinutes();
+
+    // Each hour slot is 80px (h-20), so each minute is 80/60 = 1.333px
+    const pixelsPerMinute = 80 / 60;
+
+    // Active hours: 8 AM - 4 PM (show red moving line)
+    if (hours >= 8 && hours < 16) {
+      const currentMinutes = hours * 60 + minutes - 480; // 8:00 AM = 480 minutes from midnight
+      const topOffset = currentMinutes * pixelsPerMinute;
+      return {
+        position: topOffset,
+        color: "red",
+        isActive: true,
+      };
+    }
+
+    // After 4 PM until midnight (show muted line near 4 PM position)
+    if (hours >= 16 && hours < 24) {
+      const fourPMPosition = 9 * 80; // 9 hours × 80px per hour = 720px (near end of calendar)
+      return {
+        position: fourPMPosition,
+        color: "gray",
+        isActive: false,
+      };
+    }
+
+    return null; // Don't show between midnight and 8 AM
+  };
+
   const currentTimeData = getCurrentTimePosition();
   const currentDayName = getCurrentDayName();
 
@@ -383,20 +385,26 @@ const TimetableCalendar: React.FC<{
           {/* Current Time Line in Time Column */}
           {currentTimeData && (
             <div
-              className={`absolute left-0 right-0 z-50 h-0.5 ${
+              className={`absolute left-0 right-0  h-0.5 ${
                 currentTimeData.color === "red"
-                  ? "bg-red-500"
-                  : "bg-neutral-500"
+                  ? "bg-red-500 shadow-sm"
+                  : "bg-neutral-400"
               }`}
               style={{ top: `${currentTimeData.position}px` }}
             >
               <div
                 className={`absolute -left-1 -top-1 w-2 h-2 rounded-full ${
                   currentTimeData.color === "red"
-                    ? "bg-red-500"
-                    : "bg-neutral-500"
+                    ? "bg-red-500 shadow-md"
+                    : "bg-neutral-400"
                 }`}
               ></div>
+              {/* Time label */}
+              {currentTimeData.color === "red" && (
+                <div className="absolute -left-12 -top-2 text-xs font-medium text-red-600 bg-white px-1 rounded shadow-sm whitespace-nowrap">
+                  {new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                </div>
+              )}
             </div>
           )}
 
@@ -453,14 +461,20 @@ const TimetableCalendar: React.FC<{
               {/* Current Time Line - Only show on current day */}
               {currentTimeData && day === currentDayName && (
                 <div
-                  className={`absolute left-0 right-0 z-50 h-0.5 ${
+                  className={`absolute left-0 right-0 h-0.5 ${
                     currentTimeData.color === "red"
-                      ? "bg-red-500"
-                      : "bg-neutral-500"
+                      ? "bg-red-500 shadow-sm"
+                      : "bg-neutral-400"
                   }`}
                   style={{ top: `${currentTimeData.position}px` }}
                 >
-                  {/* <div className="absolute -left-1 -top-1 w-2 h-2 bg-red-500 rounded-full"></div> */}
+                  <div
+                    className={`absolute -right-1 -top-1 w-2 h-2 rounded-full ${
+                      currentTimeData.color === "red"
+                        ? "bg-red-500 shadow-md"
+                        : "bg-neutral-400"
+                    }`}
+                  ></div>
                 </div>
               )}
 

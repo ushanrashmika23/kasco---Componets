@@ -1,5 +1,14 @@
 import React, { useState } from "react";
-import { Search, Filter, Bell } from "lucide-react";
+import {
+  Search,
+  Filter,
+  Bell,
+  Menu,
+  X,
+  MapPin,
+  Mail,
+  User,
+} from "lucide-react";
 
 interface StaffMember {
   name: string;
@@ -249,39 +258,74 @@ interface WorkforcePageProps {
 
 const WorkforcePage: React.FC<WorkforcePageProps> = ({ onMenuClick }) => {
   const [showFilter, setShowFilter] = useState(false);
+  const [selectedStaff, setSelectedStaff] = useState<StaffMember | null>(null);
 
   return (
-    <div className="w-full h-full p-6">
+    <div className="w-full h-full p-4 lg:p-6">
       {/* ===== Header Section START ===== */}
       <div className="mb-6">
-        {/* First Row: Search Box and Notification Icon */}
+        {/* First Row: Menu Button, Logo/Title, Search, and Notification Icon */}
         <div className="flex justify-between items-center mb-4">
-          <div className="relative">
-            <Search
-              size={20}
-              className="absolute left-3 top-1/2 transform -translate-y-1/2 text-neutral-400"
-            />
-            <input
-              type="text"
-              className="bg-neutral-100 border-none pl-10 pr-4 py-3 rounded-lg w-80 focus:outline-none focus:ring-2 focus:ring-primary focus:bg-surface transition-all"
-              placeholder="Search"
-            />
+          <div className="flex items-center flex-1">
+            {/* Mobile menu button */}
+            <button
+              className="lg:hidden mr-3 sm:mr-4 p-1.5 sm:p-2 rounded-lg hover:bg-neutral-100 transition-colors"
+              onClick={onMenuClick}
+            >
+              <Menu size={20} className="text-neutral-600 sm:w-6 sm:h-6" />
+            </button>
+
+            {/* Mobile Logo and KASCO text */}
+            <div className="flex items-center lg:hidden">
+              <img
+                src="./kdu.png"
+                alt="KDU Logo"
+                className="h-6 sm:h-8 mr-2 sm:mr-3"
+              />
+              <span className="font-bold text-lg sm:text-xl text-neutral-800">
+                Kasco
+              </span>
+            </div>
+
+            {/* Desktop Search - Full width on desktop, hidden on mobile */}
+            <div className="relative flex-1 mr-4 hidden lg:block">
+              <Search
+                size={20}
+                className="absolute left-3 top-1/2 transform -translate-y-1/2 text-neutral-400"
+              />
+              <input
+                type="text"
+                className="w-full bg-neutral-100 border-none pl-10 pr-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:bg-surface transition-all"
+                placeholder="Search"
+              />
+            </div>
           </div>
-          <button className="text-neutral-400 hover:text-primary transition-colors">
-            <Bell size={24} />
-          </button>
+
+          {/* Right side icons */}
+          <div className="flex items-center space-x-1 sm:space-x-2">
+            {/* Mobile search icon only */}
+            <button className="lg:hidden p-2 sm:p-3 bg-neutral-100 rounded-lg hover:bg-neutral-200 transition-colors">
+              <Search size={18} className="text-neutral-400 sm:w-5 sm:h-5" />
+            </button>
+
+            <button className="text-neutral-400 hover:text-primary transition-colors p-1 sm:p-0">
+              <Bell size={20} className="sm:w-6 sm:h-6" />
+            </button>
+          </div>
         </div>
 
         {/* Second Row: Title and Buttons */}
-        <div className="flex justify-between items-center">
-          <h2 className="text-3xl font-bold text-neutral-800">Workforce</h2>
-          <div className="flex items-center space-x-3">
+        <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 sm:gap-4">
+          <h2 className="text-2xl sm:text-3xl font-bold text-neutral-800">
+            Workforce
+          </h2>
+          <div className="flex items-center space-x-2 sm:space-x-3">
             <button
-              className="flex items-center px-6 py-3 bg-neutral-600 text-white rounded-lg hover:bg-neutral-700 transition-colors"
+              className="flex items-center px-3 sm:px-4 lg:px-6 py-2.5 sm:py-3 bg-neutral-600 text-white rounded-lg hover:bg-neutral-700 transition-colors text-xs sm:text-sm lg:text-base"
               onClick={() => setShowFilter((p) => !p)}
             >
-              <Filter className="mr-2" size={16} />
-              Filter
+              <Filter className="mr-1.5 sm:mr-2" size={14} />
+              <span className="hidden sm:inline">Filter</span>
             </button>
           </div>
         </div>
@@ -290,41 +334,41 @@ const WorkforcePage: React.FC<WorkforcePageProps> = ({ onMenuClick }) => {
 
       {/* ===== Filter Section START ===== */}
       {showFilter && (
-        <div className="bg-neutral-100 p-6 rounded-xl mb-6 shadow-sm">
-          <div className="flex flex-wrap gap-6 mb-4">
-            <div>
-              <label className="block mb-2 font-medium text-neutral-700">
+        <div className="bg-neutral-100 p-4 lg:p-6 rounded-xl mb-6 shadow-sm">
+          <div className="flex flex-col sm:flex-row flex-wrap gap-4 lg:gap-6 mb-4">
+            <div className="flex-1 min-w-[200px]">
+              <label className="block mb-2 font-medium text-neutral-700 text-sm lg:text-base">
                 Faculty
               </label>
               <input
-                className="px-3 py-2 rounded-lg border border-neutral-300 bg-surface focus:outline-none focus:ring-2 focus:ring-primary transition-all"
+                className="w-full px-3 py-2 rounded-lg border border-neutral-300 bg-surface focus:outline-none focus:ring-2 focus:ring-primary transition-all text-sm lg:text-base"
                 value="Faculty of computing"
                 readOnly
               />
             </div>
-            <div>
-              <label className="block mb-2 font-medium text-neutral-700">
+            <div className="flex-1 min-w-[200px]">
+              <label className="block mb-2 font-medium text-neutral-700 text-sm lg:text-base">
                 Department
               </label>
               <input
-                className="px-3 py-2 rounded-lg border border-neutral-300 bg-surface focus:outline-none focus:ring-2 focus:ring-primary transition-all"
+                className="w-full px-3 py-2 rounded-lg border border-neutral-300 bg-surface focus:outline-none focus:ring-2 focus:ring-primary transition-all text-sm lg:text-base"
                 value="Computer Science"
                 readOnly
               />
             </div>
-            <div>
-              <label className="block mb-2 font-medium text-neutral-700">
+            <div className="flex-1 min-w-[200px]">
+              <label className="block mb-2 font-medium text-neutral-700 text-sm lg:text-base">
                 Occupation
               </label>
               <input
-                className="px-3 py-2 rounded-lg border border-neutral-300 bg-surface focus:outline-none focus:ring-2 focus:ring-primary transition-all"
+                className="w-full px-3 py-2 rounded-lg border border-neutral-300 bg-surface focus:outline-none focus:ring-2 focus:ring-primary transition-all text-sm lg:text-base"
                 value="Senior lecturer"
                 readOnly
               />
             </div>
           </div>
           <div className="flex justify-end">
-            <button className="bg-neutral-600 text-white px-8 py-3 rounded-lg hover:bg-neutral-700 transition-colors">
+            <button className="bg-neutral-600 text-white px-6 lg:px-8 py-3 rounded-lg hover:bg-neutral-700 transition-colors text-sm lg:text-base">
               Apply
             </button>
           </div>
@@ -333,57 +377,216 @@ const WorkforcePage: React.FC<WorkforcePageProps> = ({ onMenuClick }) => {
       {/* ===== Filter Section END ===== */}
 
       {/* ===== Main Content Section START ===== */}
-      <div className="bg-white rounded-xl shadow-sm overflow-x-auto">
-        <table className="min-w-full table-auto">
-          <thead>
-            <tr className="bg-neutral-600 text-white text-left">
-              <th className="px-6 py-3 font-medium"> </th>
-              <th className="px-6 py-3 font-medium">Name</th>
-              <th className="px-6 py-3 font-medium">Occupation</th>
-              <th className="px-6 py-3 font-medium">Location</th>
-              <th className="px-6 py-3 font-medium">Email</th>
-            </tr>
-          </thead>
-          <tbody>
-            {mockStaff.map((member, i) => (
-              <tr
-                className={`${
-                  member.available ? "bg-success-opacity" : "bg-error-opacity"
-                } border-b border-neutral-200 hover:bg-neutral-50 transition-colors cursor-pointer`}
-                key={i}
-              >
-                <td className="px-6 py-4">
-                  <span
-                    className={`inline-block w-3 h-3 rounded-full ${
-                      member.available ? "bg-success" : "bg-error"
-                    } mr-2`}
-                  />
-                  <span className="text-neutral-600">
-                    {member.available ? "Available" : "Unavailable"}
-                  </span>
-                </td>
-                <td className="px-6 py-4 text-neutral-800 font-medium">
+      {/* Mobile Card View */}
+      <div className="lg:hidden space-y-3">
+        {mockStaff.map((member, i) => (
+          <div
+            key={i}
+            onClick={() => setSelectedStaff(member)}
+            className="bg-white rounded-lg shadow-sm border border-neutral-200 p-4 hover:shadow-md transition-all cursor-pointer"
+          >
+            <div className="flex items-center">
+              {/* Availability indicator */}
+              <div className="flex-shrink-0 mr-3">
+                <span
+                  className={`inline-block w-3 h-3 rounded-full ${
+                    member.available ? "bg-success" : "bg-error"
+                  }`}
+                />
+              </div>
+
+              {/* Staff info */}
+              <div className="flex-1 min-w-0">
+                <h3 className="text-sm font-semibold text-neutral-800 truncate">
                   {member.name}
-                </td>
-                <td className="px-6 py-4 text-neutral-600">
+                </h3>
+                <p className="text-xs text-neutral-600 truncate">
                   {member.occupation}
-                </td>
-                <td className="px-6 py-4 text-neutral-600">
-                  {member.location}
-                </td>
-                <td className="px-6 py-4">
-                  <a
-                    href={`mailto:${member.email}`}
-                    className="text-primary hover:text-primary-dark underline transition-colors"
-                  >
-                    {member.email}
-                  </a>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+                </p>
+                <p className="text-xs text-neutral-500 mt-1">
+                  {member.available ? "Available" : "Unavailable"}
+                </p>
+              </div>
+            </div>
+          </div>
+        ))}
       </div>
+
+      {/* Desktop Table View */}
+      <div className="hidden lg:block bg-white rounded-xl shadow-sm overflow-hidden">
+        <div className="overflow-x-auto">
+          <table className="min-w-full table-auto">
+            <thead>
+              <tr className="bg-neutral-600 text-white text-left">
+                <th className="px-4 lg:px-6 py-3 font-medium text-sm lg:text-base">
+                  {" "}
+                </th>
+                <th className="px-4 lg:px-6 py-3 font-medium text-sm lg:text-base">
+                  Name
+                </th>
+                <th className="px-4 lg:px-6 py-3 font-medium text-sm lg:text-base">
+                  Occupation
+                </th>
+                <th className="px-4 lg:px-6 py-3 font-medium text-sm lg:text-base">
+                  Location
+                </th>
+                <th className="px-4 lg:px-6 py-3 font-medium text-sm lg:text-base">
+                  Email
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {mockStaff.map((member, i) => (
+                <tr
+                  className={`${
+                    member.available ? "bg-success-opacity" : "bg-error-opacity"
+                  } border-b border-neutral-200 hover:bg-neutral-50 transition-colors cursor-pointer`}
+                  key={i}
+                  onClick={() => setSelectedStaff(member)}
+                >
+                  <td className="px-4 lg:px-6 py-4">
+                    <span
+                      className={`inline-block w-3 h-3 rounded-full ${
+                        member.available ? "bg-success" : "bg-error"
+                      } mr-2`}
+                    />
+                    <span className="text-neutral-600 text-xs lg:text-sm">
+                      {member.available ? "Available" : "Unavailable"}
+                    </span>
+                  </td>
+                  <td className="px-4 lg:px-6 py-4 text-neutral-800 font-medium text-sm lg:text-base">
+                    {member.name}
+                  </td>
+                  <td className="px-4 lg:px-6 py-4 text-neutral-600 text-sm lg:text-base">
+                    {member.occupation}
+                  </td>
+                  <td className="px-4 lg:px-6 py-4 text-neutral-600 text-sm lg:text-base">
+                    {member.location}
+                  </td>
+                  <td className="px-4 lg:px-6 py-4">
+                    <a
+                      href={`mailto:${member.email}`}
+                      className="text-primary hover:text-primary-dark underline transition-colors text-xs lg:text-sm break-all"
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      {member.email}
+                    </a>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      {/* Staff Details Bottom Sheet Modal - Mobile Only */}
+      {selectedStaff && (
+        <div className="lg:hidden">
+          {/* Overlay */}
+          <div
+            className="fixed inset-0 bg-black/50 z-50"
+            onClick={() => setSelectedStaff(null)}
+          />
+
+          {/* Bottom Sheet */}
+          <div className="fixed inset-x-0 bottom-0 z-50 transform translate-y-0 transition-transform duration-300 ease-in-out animate-in slide-in-from-bottom">
+            <div className="bg-white rounded-t-3xl shadow-2xl border-t border-neutral-200 max-h-[80vh] overflow-hidden">
+              {/* Handle bar */}
+              <div className="flex justify-center pt-3 pb-2">
+                <div className="w-12 h-1 bg-neutral-300 rounded-full"></div>
+              </div>
+
+              {/* Header */}
+              <div className="bg-gradient-to-br from-primary via-primary-light to-secondary p-6 text-white relative mx-4 rounded-2xl mb-4">
+                <button
+                  className="absolute top-4 right-4 p-2 rounded-full hover:bg-white/20 transition-all duration-200"
+                  onClick={() => setSelectedStaff(null)}
+                >
+                  <X size={18} className="text-white" />
+                </button>
+
+                <div className="pr-12">
+                  <h3 className="text-xl font-bold leading-tight mb-1">
+                    {selectedStaff.name}
+                  </h3>
+                  <div className="inline-flex items-center">
+                    <User size={12} className="mr-1.5 text-white/90" />
+                    <p className="text-white/90 text-xs font-medium">
+                      {selectedStaff.occupation}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Content */}
+              <div className="p-6 pt-0 space-y-3 max-h-[50vh] overflow-y-auto">
+                {/* Availability Status */}
+                <div className="flex items-center p-4 bg-surface rounded-xl border border-neutral-100 hover:shadow-sm transition-all duration-200">
+                  <div
+                    className={`flex-shrink-0 w-12 h-12 ${
+                      selectedStaff.available ? "bg-green-50" : "bg-red-50"
+                    } rounded-xl flex items-center justify-center`}
+                  >
+                    <span
+                      className={`w-6 h-6 rounded-full ${
+                        selectedStaff.available ? "bg-success" : "bg-error"
+                      }`}
+                    />
+                  </div>
+                  <div className="ml-4">
+                    <p className="text-xs font-medium text-neutral-500 mb-0.5">
+                      Status
+                    </p>
+                    <p
+                      className={`text-sm font-semibold ${
+                        selectedStaff.available ? "text-success" : "text-error"
+                      }`}
+                    >
+                      {selectedStaff.available ? "Available" : "Unavailable"}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Location */}
+                <div className="flex items-center p-4 bg-surface rounded-xl border border-neutral-100 hover:shadow-sm transition-all duration-200">
+                  <div className="flex-shrink-0 w-12 h-12 bg-emerald-50 rounded-xl flex items-center justify-center">
+                    <MapPin size={20} className="text-emerald-600" />
+                  </div>
+                  <div className="ml-4">
+                    <p className="text-xs font-medium text-neutral-500 mb-0.5">
+                      Location
+                    </p>
+                    <p className="text-sm text-neutral-700 font-semibold">
+                      {selectedStaff.location}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Email */}
+                <div className="flex items-center p-4 bg-surface rounded-xl border border-neutral-100 hover:shadow-sm transition-all duration-200">
+                  <div className="flex-shrink-0 w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center">
+                    <Mail size={20} className="text-blue-600" />
+                  </div>
+                  <div className="ml-4 flex-1 min-w-0">
+                    <p className="text-xs font-medium text-neutral-500 mb-0.5">
+                      Email
+                    </p>
+                    <a
+                      href={`mailto:${selectedStaff.email}`}
+                      className="text-sm text-primary hover:text-primary-dark font-semibold underline break-all"
+                    >
+                      {selectedStaff.email}
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              {/* Safe area for mobile */}
+              <div className="h-8"></div>
+            </div>
+          </div>
+        </div>
+      )}
       {/* ===== Main Content Section END ===== */}
     </div>
   );

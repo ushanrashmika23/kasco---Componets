@@ -242,52 +242,63 @@ const TimetablePage: React.FC<TimetablePageProps> = ({ onMenuClick }) => {
     <div className="w-full h-full p-4 lg:p-6">
       {/* ===== Header Section START ===== */}
       <div className="mb-6">
-        {/* First Row: Menu Button, Search Box and Notification Icon */}
+        {/* First Row: Menu Button, Logo/Title, Search, and Notification Icon */}
         <div className="flex justify-between items-center mb-4">
           <div className="flex items-center flex-1">
             {/* Mobile menu button */}
             <button
-              className="lg:hidden mr-4 p-2 rounded-lg hover:bg-neutral-100 transition-colors"
+              className="lg:hidden mr-3 sm:mr-4 p-1.5 sm:p-2 rounded-lg hover:bg-neutral-100 transition-colors"
               onClick={onMenuClick}
             >
-              <Menu size={24} className="text-neutral-600" />
+              <Menu size={20} className="text-neutral-600 sm:w-6 sm:h-6" />
             </button>
-            
-            {/* Search - Full on desktop, icon only on mobile */}
-            <div className="relative flex-1 mr-4">
+
+            {/* Mobile Logo and KASCO text */}
+            <div className="flex items-center lg:hidden">
+              <img src="./kdu.png" alt="KDU Logo" className="h-6 sm:h-8 mr-2 sm:mr-3" />
+              <span className="font-bold text-lg sm:text-xl text-neutral-800">Kasco</span>
+            </div>
+
+            {/* Desktop Search - Full width on desktop, hidden on mobile */}
+            <div className="relative flex-1 mr-4 hidden lg:block">
               <Search
                 size={20}
                 className="absolute left-3 top-1/2 transform -translate-y-1/2 text-neutral-400"
               />
               <input
                 type="text"
-                className="w-full bg-neutral-100 border-none pl-10 pr-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:bg-surface transition-all hidden sm:block"
+                className="w-full bg-neutral-100 border-none pl-10 pr-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:bg-surface transition-all"
                 placeholder="Search"
               />
-              {/* Mobile search icon only */}
-              <button className="sm:hidden p-3 bg-neutral-100 rounded-lg">
-                <Search size={20} className="text-neutral-400" />
-              </button>
             </div>
           </div>
-          <button className="text-neutral-400 hover:text-primary transition-colors">
-            <Bell size={24} />
-          </button>
+
+          {/* Right side icons */}
+          <div className="flex items-center space-x-1 sm:space-x-2">
+            {/* Mobile search icon only */}
+            <button className="lg:hidden p-2 sm:p-3 bg-neutral-100 rounded-lg hover:bg-neutral-200 transition-colors">
+              <Search size={18} className="text-neutral-400 sm:w-5 sm:h-5" />
+            </button>
+
+            <button className="text-neutral-400 hover:text-primary transition-colors p-1 sm:p-0">
+              <Bell size={20} className="sm:w-6 sm:h-6" />
+            </button>
+          </div>
         </div>
 
         {/* Second Row: Title and Buttons */}
-        <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
-          <h2 className="text-3xl font-bold text-neutral-800">Timetable</h2>
-          <div className="flex items-center space-x-3">
+        <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 sm:gap-4">
+          <h2 className="text-2xl sm:text-3xl font-bold text-neutral-800">Timetable</h2>
+          <div className="flex items-center space-x-2 sm:space-x-3">
             <button
-              className="flex items-center px-4 sm:px-6 py-3 bg-neutral-600 text-white rounded-lg hover:bg-neutral-700 transition-colors text-sm sm:text-base"
+              className="flex items-center px-3 sm:px-4 lg:px-6 py-2.5 sm:py-3 bg-neutral-600 text-white rounded-lg hover:bg-neutral-700 transition-colors text-xs sm:text-sm lg:text-base"
               onClick={() => setShowFilter((p) => !p)}
             >
-              <Filter className="mr-2" size={16} />
+              <Filter className="mr-1.5 sm:mr-2" size={14} />
               <span className="hidden sm:inline">Filter</span>
             </button>
-            <button className="flex items-center px-4 sm:px-6 py-3 bg-primary text-white rounded-lg hover:bg-primary-light transition-colors text-sm sm:text-base">
-              <Download className="mr-2" size={16} />
+            <button className="flex items-center px-3 sm:px-4 lg:px-6 py-2.5 sm:py-3 bg-primary text-white rounded-lg hover:bg-primary-light transition-colors text-xs sm:text-sm lg:text-base">
+              <Download className="mr-1.5 sm:mr-2" size={14} />
               <span className="hidden sm:inline">Download</span>
             </button>
           </div>
@@ -321,7 +332,7 @@ const TimetablePage: React.FC<TimetablePageProps> = ({ onMenuClick }) => {
           </div>
         )}
       </div>
-      
+
       {/* Mobile Event Details Modal - Slide up from bottom */}
       {selectedEvent && (
         <div className="lg:hidden">

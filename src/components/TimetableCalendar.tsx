@@ -350,15 +350,18 @@ const TimetableCalendar: React.FC<{
       <div className="overflow-x-auto">
         <div className="min-w-[800px] p-4">
           {/* Header Row */}
-          <div className="flex bg-neutral-600 text-white rounded-t-xl mb-1 -mx-4 -mt-4 px-4 pt-4">
-            <div className="w-20 flex-shrink-0 border-r border-neutral-500"></div>
+          <div className="flex  text-white rounded-t-xl mb-1 -mx-4 -mt-4 px-4 pt-4 w-full">
+            <div className="w-20 flex-shrink-0 border-r border-neutral-500 bg-neutral-600 rounded-tl-xl"></div>
             {days.map((day, index) => (
               <div
                 key={day}
-                className={`flex-1 min-w-28 text-center font-medium py-3 text-sm cursor-pointer ${index > 0
+                className={`flex-1 min-w-28 pt-4 text-center font-medium py-3 text-sm cursor-pointer bg-neutral-600 ${
+                  index === days.length - 1 ? "rounded-tr-xl" : ""
+                } ${index > 0
                     ? "border-l border-neutral-500"
                     : "border-l border-neutral-600"
                   }`}
+                style={{ minWidth: '112px' }}
               >
                 {day}
               </div>
@@ -375,7 +378,7 @@ const TimetableCalendar: React.FC<{
                   timeData={currentTimeData}
                   showTimeLabel={true}
                   showDot={true}
-                  className="absolute left-0 right-0"
+                  className="absolute left-0 right-0 z-50"
                 />
               )}
 
@@ -392,7 +395,7 @@ const TimetableCalendar: React.FC<{
                         }`}
                     >
                       {/* Hour label */}
-                      <span className="text-xs text-neutral-500 font-medium leading-tight cursor-default">
+                      <span className="text-xs sm:text-xs text-neutral-500 font-medium leading-tight cursor-default">
                         {time}
                       </span>
 
@@ -423,7 +426,7 @@ const TimetableCalendar: React.FC<{
               return (
                 <div
                   key={day}
-                  className={`flex-1 relative ${dayIndex > 0
+                  className={`flex-1 min-w-28 relative ${dayIndex > 0
                       ? "border-l border-dashed border-neutral-300"
                       : "border-l border-neutral-200"
                     }`}
@@ -433,7 +436,7 @@ const TimetableCalendar: React.FC<{
                     <TimetableTimeIndicator
                       timeData={currentTimeData}
                       showDot={true}
-                      className="absolute left-0 right-0"
+                      className="absolute left-0 right-0 z-50"
                     />
                   )}
 

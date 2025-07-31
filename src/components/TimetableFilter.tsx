@@ -134,21 +134,21 @@ const TimetableFilter: React.FC<TimetableFilterProps> = ({ onClose }) => {
       </div>
 
       {/* Action Buttons */}
-      <div className="flex justify-between items-center pt-4 border-t border-neutral-200">
+      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center pt-4 border-t border-neutral-200 gap-3 sm:gap-0">
         <button
           onClick={clearAllFilters}
-          className="px-6 py-3 text-neutral-600 hover:text-neutral-800 font-medium transition-colors"
+          className="w-full sm:w-auto px-6 py-3 text-neutral-600 hover:text-neutral-800 font-medium transition-colors text-center sm:text-left"
         >
           Clear All Filters
         </button>
-        <div className="flex gap-3">
+        <div className="flex flex-col sm:flex-row gap-3">
           <button
             onClick={onClose}
-            className="px-6 py-3 bg-neutral-100 text-neutral-700 rounded-lg hover:bg-neutral-200 transition-colors font-medium"
+            className="w-full sm:w-auto px-6 py-3 bg-neutral-100 text-neutral-700 rounded-lg hover:bg-neutral-200 transition-colors font-medium"
           >
             Cancel
           </button>
-          <button className="px-6 py-3 bg-primary text-white rounded-lg hover:bg-primary-dark transition-colors font-medium">
+          <button className="w-full sm:w-auto px-6 py-3 bg-primary text-white rounded-lg hover:bg-primary-dark transition-colors font-medium">
             Apply Filters
           </button>
         </div>

@@ -337,17 +337,17 @@ const WorkforcePage: React.FC<WorkforcePageProps> = ({ onMenuClick }) => {
         )}
 
         {/* Second Row: Title and Buttons */}
-        <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 sm:gap-4">
+        <div className="flex flex-col gap-3 sm:flex-row sm:justify-between sm:items-center sm:gap-4">
           <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-neutral-800">
             Workforce
           </h2>
-          <div className="flex items-center space-x-2 sm:space-x-3">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center space-y-2 sm:space-y-0 sm:space-x-2 lg:space-x-3">
             <button
-              className="flex items-center px-3 sm:px-4 lg:px-6 py-2.5 sm:py-3 bg-neutral-600 text-white rounded-lg hover:bg-neutral-700 transition-colors text-sm sm:text-sm lg:text-base"
+              className="flex items-center justify-center px-3 sm:px-4 lg:px-6 py-2.5 sm:py-3 bg-neutral-600 text-white rounded-lg hover:bg-neutral-700 transition-colors text-sm sm:text-sm lg:text-base"
               onClick={() => setShowFilter((p) => !p)}
             >
               <Filter className="mr-1.5 sm:mr-2" size={16} />
-              <span className="hidden sm:inline">Filter</span>
+              <span>Filter</span>
             </button>
           </div>
         </div>
@@ -363,7 +363,7 @@ const WorkforcePage: React.FC<WorkforcePageProps> = ({ onMenuClick }) => {
                 Faculty
               </label>
               <input
-                className="w-full px-3 py-2 rounded-lg border border-neutral-300 bg-surface focus:outline-none focus:ring-2 focus:ring-primary transition-all text-sm lg:text-base"
+                className="w-full px-2 py-1.5 sm:px-3 sm:py-2 rounded-lg border border-neutral-300 bg-surface focus:outline-none focus:ring-2 focus:ring-primary transition-all text-xs sm:text-sm lg:text-base"
                 value="Faculty of computing"
                 readOnly
               />
@@ -373,7 +373,7 @@ const WorkforcePage: React.FC<WorkforcePageProps> = ({ onMenuClick }) => {
                 Department
               </label>
               <input
-                className="w-full px-3 py-2 rounded-lg border border-neutral-300 bg-surface focus:outline-none focus:ring-2 focus:ring-primary transition-all text-sm lg:text-base"
+                className="w-full px-2 py-1.5 sm:px-3 sm:py-2 rounded-lg border border-neutral-300 bg-surface focus:outline-none focus:ring-2 focus:ring-primary transition-all text-xs sm:text-sm lg:text-base"
                 value="Computer Science"
                 readOnly
               />
@@ -383,14 +383,14 @@ const WorkforcePage: React.FC<WorkforcePageProps> = ({ onMenuClick }) => {
                 Occupation
               </label>
               <input
-                className="w-full px-3 py-2 rounded-lg border border-neutral-300 bg-surface focus:outline-none focus:ring-2 focus:ring-primary transition-all text-sm lg:text-base"
+                className="w-full px-2 py-1.5 sm:px-3 sm:py-2 rounded-lg border border-neutral-300 bg-surface focus:outline-none focus:ring-2 focus:ring-primary transition-all text-xs sm:text-sm lg:text-base"
                 value="Senior lecturer"
                 readOnly
               />
             </div>
           </div>
-          <div className="flex justify-end">
-            <button className="bg-neutral-600 text-white px-6 lg:px-8 py-3 rounded-lg hover:bg-neutral-700 transition-colors text-sm lg:text-base">
+          <div className="flex justify-center sm:justify-end">
+            <button className="w-full sm:w-auto bg-neutral-600 text-white px-6 lg:px-8 py-3 rounded-lg hover:bg-neutral-700 transition-colors text-sm lg:text-base">
               Apply
             </button>
           </div>

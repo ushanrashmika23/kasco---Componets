@@ -54,7 +54,11 @@ const TimetableEventCard: React.FC<TimetableEventCardProps> = ({
 }) => {
     return (
         <button
-            className={`absolute rounded-lg shadow-sm text-left text-white p-2 cursor-pointer hover:shadow-lg transition-all duration-200 transform hover:scale-[1.02] overflow-hidden border-1 border-neutral-700 ${isPast ? "bg-neutral-400" : "bg-primary"
+            className={`absolute rounded-lg shadow-md text-left text-white p-2 cursor-pointer hover:shadow-xl transition-all duration-200 transform hover:scale-[1.02] overflow-hidden ${isPast
+                ? "bg-gradient-to-b from-neutral-400 to-neutral-500"
+                : isOngoing
+                    ? "bg-gradient-to-b from-primary to-primary-light"
+                    : "bg-gradient-to-b from-primary to-primary-light"
                 }`}
             style={{
                 ...style,

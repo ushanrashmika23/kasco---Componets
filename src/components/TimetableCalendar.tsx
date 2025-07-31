@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
-import { BookOpen, Monitor, Users, Clock, MapPin } from "lucide-react";
+import TimetableEventCard from "./TimetableEventCard";
+import TimetableTimeIndicator from "./TimetableTimeIndicator";
 
 const days = [
   "Monday",
@@ -58,19 +59,6 @@ interface EventType {
   // color: string;
   icon: string;
 }
-
-const getEventIcon = (type: string) => {
-  switch (type.toLowerCase()) {
-    case "lecture":
-      return <BookOpen size={10} />;
-    case "practical":
-      return <Monitor size={10} />;
-    case "tutorial":
-      return <Users size={10} />;
-    default:
-      return <Clock size={10} />;
-  }
-};
 
 // Helper function to convert time string to minutes from 8:00 AM
 const timeToMinutes = (timeStr: string): number => {
@@ -310,7 +298,7 @@ const TimetableCalendar: React.FC<{
   onEventClick: (event: EventType) => void;
 }> = ({ events, onEventClick }) => {
   const [currentTime, setCurrentTime] = useState(new Date());
-  
+
   // Update current time every minute
   useEffect(() => {
     const timer = setInterval(() => {
@@ -367,224 +355,136 @@ const TimetableCalendar: React.FC<{
             {days.map((day, index) => (
               <div
                 key={day}
-                className={`flex-1 min-w-28 text-center font-medium py-3 text-sm cursor-pointer ${
-                  index > 0
+                className={`flex-1 min-w-28 text-center font-medium py-3 text-sm cursor-pointer ${index > 0
                     ? "border-l border-neutral-500"
                     : "border-l border-neutral-600"
-                }`}
+                  }`}
               >
                 {day}
               </div>
             ))}
           </div>
 
-      {/* Calendar Grid */}
-      <div className="flex relative bg-white">
-        {/* Time Column */}
-        <div className="w-20 flex-shrink-0 relative border-r border-neutral-300">
-          {/* Current Time Line in Time Column */}
-          {currentTimeData && (
-            <div
-              className={`absolute left-0 right-0  h-0.5 ${
-                currentTimeData.color === "red"
-                  ? "bg-red-500 shadow-sm"
-                  : "bg-neutral-400"
-              }`}
-              style={{ top: `${currentTimeData.position}px` }}
-            >
-              <div
-                className={`absolute -left-1 -top-1 w-2 h-2 rounded-full ${
-                  currentTimeData.color === "red"
-                    ? "bg-red-500 shadow-md"
-                    : "bg-neutral-400"
-                }`}
-              ></div>
-              {/* Time label */}
-              {currentTimeData.color === "red" && (
-                <div className="absolute -left-12 -top-2 text-xs font-medium text-red-600 bg-white px-1 rounded shadow-sm whitespace-nowrap">
-                  {new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-                </div>
-              )}
-            </div>
-          )}
-
-          {times.map((time, timeIndex) => {
-            // Calculate half hour time
-            const [timeStr, period] = time.split(" ");
-            const [hours] = timeStr.split(":");
-            const halfHourTime = `${hours}:30 ${period}`;
-
-            return (
-              <div key={time} className="relative">
-                <div
-                  className={`h-20 flex items-start justify-end pt-1 pr-2 relative ${
-                    timeIndex > 0 ? "border-t border-neutral-200" : ""
-                  }`}
-                >
-                  {/* Hour label */}
-                  <span className="text-xs text-neutral-500 font-medium leading-tight cursor-default">
-                    {time}
-                  </span>
-
-                  {/* Half hour indicator line */}
-                  <div 
-                    className="absolute inset-x-0 top-10 h-px"
-                    style={{
-                      backgroundImage: "repeating-linear-gradient(to right, transparent, transparent 8px, #f5f5f5 8px, #f5f5f5 16px)"
-                    }}
-                  ></div>
-
-                  {/* Half hour label */}
-                  <span className="cursor-default absolute top-10 right-2 text-[10px] text-neutral-400 font-normal leading-tight transform -translate-y-1/2">
-                    {halfHourTime}
-                  </span>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* Days Columns */}
-        {days.map((day, dayIndex) => {
-          const dayEvents = events.filter((event) => event.day === day);
-          const eventPositions = calculateEventPositioning(dayEvents);
-
-          return (
-            <div
-              key={day}
-              className={`flex-1 relative ${
-                dayIndex > 0
-                  ? "border-l border-dashed border-neutral-300"
-                  : "border-l border-neutral-200"
-              }`}
-            >
-              {/* Current Time Line - Only show on current day */}
-              {currentTimeData && day === currentDayName && (
-                <div
-                  className={`absolute left-0 right-0 h-0.5 ${
-                    currentTimeData.color === "red"
-                      ? "bg-red-500 shadow-sm"
-                      : "bg-neutral-400"
-                  }`}
-                  style={{ top: `${currentTimeData.position}px` }}
-                >
-                  <div
-                    className={`absolute -right-1 -top-1 w-2 h-2 rounded-full ${
-                      currentTimeData.color === "red"
-                        ? "bg-red-500 shadow-md"
-                        : "bg-neutral-400"
-                    }`}
-                  ></div>
-                </div>
+          {/* Calendar Grid */}
+          <div className="flex relative bg-white">
+            {/* Time Column */}
+            <div className="w-20 flex-shrink-0 relative border-r border-neutral-300">
+              {/* Current Time Line in Time Column */}
+              {currentTimeData && (
+                <TimetableTimeIndicator
+                  timeData={currentTimeData}
+                  showTimeLabel={true}
+                  showDot={true}
+                  className="absolute left-0 right-0"
+                />
               )}
 
-              {/* Time slots background */}
-              {times.map((_, timeIndex) => (
-                <div key={timeIndex} className="relative">
-                  {/* Main hour slot */}
-                  <div
-                    className={`h-20 relative px-2 hover:bg-neutral-50 transition-colors ${
-                      timeIndex > 0 ? "border-t border-neutral-200" : ""
-                    }`}
-                  >
-                    {/* Half hour indicator line */}
-                    <div 
-                      className="absolute inset-x-0 top-10 h-px"
-                      style={{
-                        backgroundImage: "repeating-linear-gradient(to right, transparent, transparent 8px, #e5e5e5 8px, #e5e5e5 16px)"
-                      }}
-                    ></div>
-                  </div>
-                </div>
-              ))}
-
-              {/* Events positioned absolutely */}
-              {dayEvents.map((event) => {
-                const style = getEventStyle(event);
-                const isPast = isEventPast(event);
-                const isOngoing = isEventOngoing(event);
-                const progress = isOngoing ? getEventProgress(event) : 0;
-                const positioning = eventPositions[event.id] || {
-                  width: "calc(100% - 8px)",
-                  left: "4px",
-                  zIndex: 10,
-                };
+              {times.map((time, timeIndex) => {
+                // Calculate half hour time
+                const [timeStr, period] = time.split(" ");
+                const [hours] = timeStr.split(":");
+                const halfHourTime = `${hours}:30 ${period}`;
 
                 return (
-                  <button
-                    key={event.id}
-                    className={`absolute rounded-lg shadow-sm text-left text-white p-2 cursor-pointer hover:shadow-lg transition-all duration-200 transform hover:scale-[1.02] overflow-hidden border-1 border-neutral-700 ${
-                      isPast ? "bg-neutral-400" : "bg-primary"
-                    }`}
-                    style={{
-                      ...style,
-                      width: positioning.width,
-                      left: positioning.left,
-                      zIndex: positioning.zIndex,
-                    }}
-                    onMouseEnter={(e) => {
-                      e.currentTarget.style.zIndex = "100";
-                    }}
-                    onMouseLeave={(e) => {
-                      e.currentTarget.style.zIndex =
-                        positioning.zIndex.toString();
-                    }}
-                    onClick={() => onEventClick(event)}
-                  >
-                    {/* Progress indicator for ongoing events */}
-                    {isOngoing && (
+                  <div key={time} className="relative">
+                    <div
+                      className={`h-20 flex items-start justify-end pt-1 pr-2 relative ${timeIndex > 0 ? "border-t border-neutral-200" : ""
+                        }`}
+                    >
+                      {/* Hour label */}
+                      <span className="text-xs text-neutral-500 font-medium leading-tight cursor-default">
+                        {time}
+                      </span>
+
+                      {/* Half hour indicator line */}
                       <div
-                        className="absolute inset-0 bg-gradient-to-b from-neutral-400 to-transparent rounded-lg"
+                        className="absolute inset-x-0 top-10 h-px"
                         style={{
-                          background: `linear-gradient(to bottom, #A3A3A3 ${progress}%, transparent ${progress}%)`,
-                          zIndex: -1,
+                          backgroundImage:
+                            "repeating-linear-gradient(to right, transparent, transparent 8px, #f5f5f5 8px, #f5f5f5 16px)",
                         }}
-                      />
-                    )}
+                      ></div>
 
-                    <div className="flex items-start justify-between mb-1 relative z-10">
-                      <div className="flex items-center min-w-0 flex-1">
-                        <div className="flex-shrink-0 mr-1.5">
-                          {getEventIcon(event.type)}
-                        </div>
-                        <span className="font-semibold text-xs leading-tight">
-                          {event.title}
-                        </span>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center mb-1 relative z-10">
-                      <Clock
-                        size={8}
-                        className="flex-shrink-0 mr-1 opacity-75"
-                      />
-                      <span className="text-xs opacity-90">
-                        {event.start} - {event.end}
+                      {/* Half hour label */}
+                      <span className="cursor-default absolute top-10 right-2 text-[10px] text-neutral-400 font-normal leading-tight transform -translate-y-1/2">
+                        {halfHourTime}
                       </span>
                     </div>
-
-                    <div className="flex items-center mb-1 relative z-10">
-                      <MapPin
-                        size={8}
-                        className="flex-shrink-0 mr-1 opacity-75"
-                      />
-                      <span className="text-xs opacity-80 truncate">
-                        {event.location}
-                      </span>
-                    </div>
-
-                    {/* <div className="flex items-center">
-                      <div className="flex-shrink-0 w-2 h-2 bg-white/30 rounded-full mr-1"></div>
-                      <span className="text-xs opacity-75 truncate">
-                        {event.lecturer}
-                      </span>
-                    </div> */}
-                  </button>
+                  </div>
                 );
               })}
             </div>
-          );
-        })}
+
+            {/* Days Columns */}
+            {days.map((day, dayIndex) => {
+              const dayEvents = events.filter((event) => event.day === day);
+              const eventPositions = calculateEventPositioning(dayEvents);
+
+              return (
+                <div
+                  key={day}
+                  className={`flex-1 relative ${dayIndex > 0
+                      ? "border-l border-dashed border-neutral-300"
+                      : "border-l border-neutral-200"
+                    }`}
+                >
+                  {/* Current Time Line - Only show on current day */}
+                  {currentTimeData && day === currentDayName && (
+                    <TimetableTimeIndicator
+                      timeData={currentTimeData}
+                      showDot={true}
+                      className="absolute left-0 right-0"
+                    />
+                  )}
+
+                  {/* Time slots background */}
+                  {times.map((_, timeIndex) => (
+                    <div key={timeIndex} className="relative">
+                      {/* Main hour slot */}
+                      <div
+                        className={`h-20 relative px-2 hover:bg-neutral-50 transition-colors ${timeIndex > 0 ? "border-t border-neutral-200" : ""
+                          }`}
+                      >
+                        {/* Half hour indicator line */}
+                        <div
+                          className="absolute inset-x-0 top-10 h-px"
+                          style={{
+                            backgroundImage:
+                              "repeating-linear-gradient(to right, transparent, transparent 8px, #e5e5e5 8px, #e5e5e5 16px)",
+                          }}
+                        ></div>
+                      </div>
+                    </div>
+                  ))}
+
+                  {/* Events positioned absolutely */}
+                  {dayEvents.map((event) => {
+                    const style = getEventStyle(event);
+                    const isPast = isEventPast(event);
+                    const isOngoing = isEventOngoing(event);
+                    const progress = isOngoing ? getEventProgress(event) : 0;
+                    const positioning = eventPositions[event.id] || {
+                      width: "calc(100% - 8px)",
+                      left: "4px",
+                      zIndex: 10,
+                    };
+
+                    return (
+                      <TimetableEventCard
+                        key={event.id}
+                        event={event}
+                        style={style}
+                        positioning={positioning}
+                        isPast={isPast}
+                        isOngoing={isOngoing}
+                        progress={progress}
+                        onClick={onEventClick}
+                      />
+                    );
+                  })}
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>

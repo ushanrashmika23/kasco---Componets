@@ -237,6 +237,7 @@ const TimetablePage: React.FC<TimetablePageProps> = ({ onMenuClick }) => {
   const [selectedEvent, setSelectedEvent] = useState<
     (typeof mockEvents)[0] | null
   >(null);
+  const [showMobileSearch, setShowMobileSearch] = useState(false);
 
   return (
     <div className="w-full h-full p-4 lg:p-6">
@@ -256,7 +257,7 @@ const TimetablePage: React.FC<TimetablePageProps> = ({ onMenuClick }) => {
             {/* Mobile Logo and KASCO text */}
             <div className="flex items-center lg:hidden">
               <img src="./kdu.png" alt="KDU Logo" className="h-6 sm:h-8 mr-2 sm:mr-3" />
-              <span className="font-bold text-lg sm:text-xl text-neutral-800">Kasco</span>
+              <span className="font-bold text-lg sm:text-xl text-neutral-800">KASCO</span>
             </div>
 
             {/* Desktop Search - Full width on desktop, hidden on mobile */}
@@ -276,7 +277,10 @@ const TimetablePage: React.FC<TimetablePageProps> = ({ onMenuClick }) => {
           {/* Right side icons */}
           <div className="flex items-center space-x-1 sm:space-x-2">
             {/* Mobile search icon only */}
-            <button className="lg:hidden p-2 sm:p-3 bg-neutral-100 rounded-lg hover:bg-neutral-200 transition-colors">
+            <button 
+              className="lg:hidden p-2 sm:p-3 bg-neutral-100 rounded-lg hover:bg-neutral-200 transition-colors"
+              onClick={() => setShowMobileSearch(!showMobileSearch)}
+            >
               <Search size={18} className="text-neutral-400 sm:w-5 sm:h-5" />
             </button>
 
@@ -286,19 +290,37 @@ const TimetablePage: React.FC<TimetablePageProps> = ({ onMenuClick }) => {
           </div>
         </div>
 
+        {/* Mobile Search Box - Shows when search icon is clicked */}
+        {showMobileSearch && (
+          <div className="lg:hidden mt-4">
+            <div className="relative">
+              <Search
+                size={20}
+                className="absolute left-3 top-1/2 transform -translate-y-1/2 text-neutral-400"
+              />
+              <input
+                type="text"
+                className="w-full bg-neutral-100 border-none pl-10 pr-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:bg-surface transition-all text-sm sm:text-base"
+                placeholder="Search events..."
+                autoFocus
+              />
+            </div>
+          </div>
+        )}
+
         {/* Second Row: Title and Buttons */}
         <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 sm:gap-4">
-          <h2 className="text-2xl sm:text-3xl font-bold text-neutral-800">Timetable</h2>
+          <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-neutral-800">Timetable</h2>
           <div className="flex items-center space-x-2 sm:space-x-3">
             <button
-              className="flex items-center px-3 sm:px-4 lg:px-6 py-2.5 sm:py-3 bg-neutral-600 text-white rounded-lg hover:bg-neutral-700 transition-colors text-xs sm:text-sm lg:text-base"
+              className="flex items-center px-3 sm:px-4 lg:px-6 py-2.5 sm:py-3 bg-neutral-600 text-white rounded-lg hover:bg-neutral-700 transition-colors text-sm sm:text-sm lg:text-base"
               onClick={() => setShowFilter((p) => !p)}
             >
-              <Filter className="mr-1.5 sm:mr-2" size={14} />
+              <Filter className="mr-1.5 sm:mr-2" size={16} />
               <span className="hidden sm:inline">Filter</span>
             </button>
-            <button className="flex items-center px-3 sm:px-4 lg:px-6 py-2.5 sm:py-3 bg-primary text-white rounded-lg hover:bg-primary-light transition-colors text-xs sm:text-sm lg:text-base">
-              <Download className="mr-1.5 sm:mr-2" size={14} />
+            <button className="flex items-center px-3 sm:px-4 lg:px-6 py-2.5 sm:py-3 bg-primary text-white rounded-lg hover:bg-primary-light transition-colors text-sm sm:text-sm lg:text-base">
+              <Download className="mr-1.5 sm:mr-2" size={16} />
               <span className="hidden sm:inline">Download</span>
             </button>
           </div>

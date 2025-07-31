@@ -259,6 +259,7 @@ interface WorkforcePageProps {
 const WorkforcePage: React.FC<WorkforcePageProps> = ({ onMenuClick }) => {
   const [showFilter, setShowFilter] = useState(false);
   const [selectedStaff, setSelectedStaff] = useState<StaffMember | null>(null);
+  const [showMobileSearch, setShowMobileSearch] = useState(false);
 
   return (
     <div className="w-full h-full p-4 lg:p-6">
@@ -283,7 +284,7 @@ const WorkforcePage: React.FC<WorkforcePageProps> = ({ onMenuClick }) => {
                 className="h-6 sm:h-8 mr-2 sm:mr-3"
               />
               <span className="font-bold text-lg sm:text-xl text-neutral-800">
-                Kasco
+                KASCO
               </span>
             </div>
 
@@ -304,7 +305,10 @@ const WorkforcePage: React.FC<WorkforcePageProps> = ({ onMenuClick }) => {
           {/* Right side icons */}
           <div className="flex items-center space-x-1 sm:space-x-2">
             {/* Mobile search icon only */}
-            <button className="lg:hidden p-2 sm:p-3 bg-neutral-100 rounded-lg hover:bg-neutral-200 transition-colors">
+            <button
+              className="lg:hidden p-2 sm:p-3 bg-neutral-100 rounded-lg hover:bg-neutral-200 transition-colors"
+              onClick={() => setShowMobileSearch(!showMobileSearch)}
+            >
               <Search size={18} className="text-neutral-400 sm:w-5 sm:h-5" />
             </button>
 
@@ -314,17 +318,35 @@ const WorkforcePage: React.FC<WorkforcePageProps> = ({ onMenuClick }) => {
           </div>
         </div>
 
+        {/* Mobile Search Box - Shows when search icon is clicked */}
+        {showMobileSearch && (
+          <div className="lg:hidden mt-4">
+            <div className="relative">
+              <Search
+                size={20}
+                className="absolute left-3 top-1/2 transform -translate-y-1/2 text-neutral-400"
+              />
+              <input
+                type="text"
+                className="w-full bg-neutral-100 border-none pl-10 pr-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:bg-surface transition-all text-sm sm:text-base"
+                placeholder="Search staff..."
+                autoFocus
+              />
+            </div>
+          </div>
+        )}
+
         {/* Second Row: Title and Buttons */}
         <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 sm:gap-4">
-          <h2 className="text-2xl sm:text-3xl font-bold text-neutral-800">
+          <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-neutral-800">
             Workforce
           </h2>
           <div className="flex items-center space-x-2 sm:space-x-3">
             <button
-              className="flex items-center px-3 sm:px-4 lg:px-6 py-2.5 sm:py-3 bg-neutral-600 text-white rounded-lg hover:bg-neutral-700 transition-colors text-xs sm:text-sm lg:text-base"
+              className="flex items-center px-3 sm:px-4 lg:px-6 py-2.5 sm:py-3 bg-neutral-600 text-white rounded-lg hover:bg-neutral-700 transition-colors text-sm sm:text-sm lg:text-base"
               onClick={() => setShowFilter((p) => !p)}
             >
-              <Filter className="mr-1.5 sm:mr-2" size={14} />
+              <Filter className="mr-1.5 sm:mr-2" size={16} />
               <span className="hidden sm:inline">Filter</span>
             </button>
           </div>
@@ -397,13 +419,13 @@ const WorkforcePage: React.FC<WorkforcePageProps> = ({ onMenuClick }) => {
 
               {/* Staff info */}
               <div className="flex-1 min-w-0">
-                <h3 className="text-sm font-semibold text-neutral-800 truncate">
+                <h3 className="text-sm sm:text-base font-semibold text-neutral-800 truncate">
                   {member.name}
                 </h3>
-                <p className="text-xs text-neutral-600 truncate">
+                <p className="text-xs sm:text-sm text-neutral-600 truncate">
                   {member.occupation}
                 </p>
-                <p className="text-xs text-neutral-500 mt-1">
+                <p className="text-xs sm:text-sm text-neutral-500 mt-1">
                   {member.available ? "Available" : "Unavailable"}
                 </p>
               </div>
@@ -506,12 +528,12 @@ const WorkforcePage: React.FC<WorkforcePageProps> = ({ onMenuClick }) => {
                 </button>
 
                 <div className="pr-12">
-                  <h3 className="text-xl font-bold leading-tight mb-1">
+                  <h3 className="text-lg sm:text-xl font-bold leading-tight mb-1">
                     {selectedStaff.name}
                   </h3>
                   <div className="inline-flex items-center">
-                    <User size={12} className="mr-1.5 text-white/90" />
-                    <p className="text-white/90 text-xs font-medium">
+                    <User size={14} className="mr-1.5 text-white/90" />
+                    <p className="text-white/90 text-sm font-medium">
                       {selectedStaff.occupation}
                     </p>
                   </div>
@@ -534,11 +556,11 @@ const WorkforcePage: React.FC<WorkforcePageProps> = ({ onMenuClick }) => {
                     />
                   </div>
                   <div className="ml-4">
-                    <p className="text-xs font-medium text-neutral-500 mb-0.5">
+                    <p className="text-xs sm:text-sm font-medium text-neutral-500 mb-0.5">
                       Status
                     </p>
                     <p
-                      className={`text-sm font-semibold ${
+                      className={`text-sm sm:text-base font-semibold ${
                         selectedStaff.available ? "text-success" : "text-error"
                       }`}
                     >
@@ -553,10 +575,10 @@ const WorkforcePage: React.FC<WorkforcePageProps> = ({ onMenuClick }) => {
                     <MapPin size={20} className="text-emerald-600" />
                   </div>
                   <div className="ml-4">
-                    <p className="text-xs font-medium text-neutral-500 mb-0.5">
+                    <p className="text-xs sm:text-sm font-medium text-neutral-500 mb-0.5">
                       Location
                     </p>
-                    <p className="text-sm text-neutral-700 font-semibold">
+                    <p className="text-sm sm:text-base text-neutral-700 font-semibold">
                       {selectedStaff.location}
                     </p>
                   </div>
@@ -568,12 +590,12 @@ const WorkforcePage: React.FC<WorkforcePageProps> = ({ onMenuClick }) => {
                     <Mail size={20} className="text-blue-600" />
                   </div>
                   <div className="ml-4 flex-1 min-w-0">
-                    <p className="text-xs font-medium text-neutral-500 mb-0.5">
+                    <p className="text-xs sm:text-sm font-medium text-neutral-500 mb-0.5">
                       Email
                     </p>
                     <a
                       href={`mailto:${selectedStaff.email}`}
-                      className="text-sm text-primary hover:text-primary-dark font-semibold underline break-all"
+                      className="text-sm sm:text-base text-primary hover:text-primary-dark font-semibold underline break-all"
                     >
                       {selectedStaff.email}
                     </a>

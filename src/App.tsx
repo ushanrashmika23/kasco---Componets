@@ -2,6 +2,7 @@ import { useState } from "react";
 import Sidebar from "./components/Sidebar";
 import TimetablePage from "./pages/TimetablePage";
 import WorkforcePage from "./pages/WorkforcePage";
+// import type { TimetableEvent } from "./data/mockEvents";
 
 
 function App() {
@@ -34,7 +35,9 @@ function App() {
       >
         <div className="flex-1 min-h-0">
           {activePage === "timetable" ? (
-            <TimetablePage onMenuClick={() => setSidebarOpen(true)} />
+            <TimetablePage onMenuClick={() => setSidebarOpen(true)} events={[]} onEventClick={function (): void {
+              throw new Error("Function not implemented.");
+            } } />
           ) : (
             <WorkforcePage onMenuClick={() => setSidebarOpen(true)} />
           )}

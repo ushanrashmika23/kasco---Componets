@@ -12,6 +12,7 @@ interface PageHeaderProps {
     showMobileSearch: boolean;
     onToggleMobileSearch: () => void;
     rightActions?: React.ReactNode;
+    selectedIntake?: string;
 }
 
 const PageHeader: React.FC<PageHeaderProps> = ({
@@ -23,6 +24,7 @@ const PageHeader: React.FC<PageHeaderProps> = ({
     showMobileSearch,
     onToggleMobileSearch,
     rightActions,
+    selectedIntake,
 }) => {
     return (
         <div className="mb-6 flex-shrink-0">
@@ -86,8 +88,15 @@ const PageHeader: React.FC<PageHeaderProps> = ({
 
             {/* Second Row: Title and Action Buttons */}
             <div className="flex flex-row justify-between items-center gap-4 mt-4">
-                <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-neutral-800 flex-1 min-w-0">
+                <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-neutral-800 flex-1 min-w-0 flex items-end justify-between gap-3">
                     {title}
+                    {selectedIntake && (
+                        <p> <span className="text-base font-medium">
+                            Intake&nbsp;
+                        </span><span className="text-base font-medium text-primary">
+                                {selectedIntake}
+                            </span></p>
+                    )}
                 </h2>
                 {rightActions && (
                     <div className="flex flex-row items-center space-x-2 lg:space-x-3 flex-shrink-0">

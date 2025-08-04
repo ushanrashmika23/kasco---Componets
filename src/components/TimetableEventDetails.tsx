@@ -1,5 +1,5 @@
 import React from "react";
-import { Clock, MapPin, BookOpen, User, X, Monitor } from "lucide-react";
+import { Clock, MapPin, BookOpen, User, X, Monitor, Users } from "lucide-react";
 
 interface Props {
   event: {
@@ -17,7 +17,10 @@ interface Props {
 const TimetableEventDetails: React.FC<Props> = ({ event, onClose, isMobile = false }) => {
   // Helper function to get the appropriate icon for event type
   const getEventTypeIcon = () => {
-    return event.type.toLowerCase() === 'practical' ? Monitor : BookOpen;
+    const type = event.type.toLowerCase();
+    if (type === 'practical') return Monitor;
+    if (type === 'lecture') return BookOpen;
+    return Users;
   };
 
   const EventTypeIcon = getEventTypeIcon();

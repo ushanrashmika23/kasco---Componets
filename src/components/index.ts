@@ -9,6 +9,7 @@ export { default as PageHeader } from './layout/PageHeader';
 export { default as BottomSheet } from './layout/BottomSheet';
 export { default as SidebarBrand } from './layout/SidebarBrand';
 export { default as SidebarItem } from './layout/SidebarItem';
+export { default as Footer } from './Footer';
 
 // Calendar Components
 export { default as EventCard } from './calendar/EventCard';

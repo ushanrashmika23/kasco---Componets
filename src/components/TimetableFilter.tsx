@@ -6,6 +6,7 @@ interface TimetableFilters {
   participantCount?: string;
   location?: string;
   days?: string[];
+  degree?: string;
 }
 
 interface TimetableFilterProps {
@@ -34,7 +35,7 @@ const TimetableFilter: React.FC<TimetableFilterProps> = ({
     ...filters,
     days: filters.days || DAYS // Default to all days if none specified
   };
-  
+
   const [localFilters, setLocalFilters] = useState<TimetableFilters>(initialFilters);
 
   const handleChange = (
@@ -99,6 +100,22 @@ const TimetableFilter: React.FC<TimetableFilterProps> = ({
           </div>
           <div className="flex-1">
             <label className="block text-xs font-semibold text-neutral-600 mb-1">
+              Degree
+            </label>
+            <select
+              name="degree"
+              value={localFilters.degree || ""}
+              onChange={handleChange}
+              className="w-full border border-neutral-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary"
+            >
+              <option value="">All</option>
+              <option value="BScHons Computer Engineering">BScHons Computer Engineering</option>
+              <option value="BScHons Computer Science">BScHons Computer Science</option>
+              <option value="BScHons Software Engineering">BScHons Software Engineering</option>
+            </select>
+          </div>
+          <div className="flex-1">
+            <label className="block text-xs font-semibold text-neutral-600 mb-1">
               Participant Count
             </label>
             <input
@@ -140,8 +157,8 @@ const TimetableFilter: React.FC<TimetableFilterProps> = ({
                     onClick={() => handleCheckboxChange(day)}
                     className={`px-3 py-1.5 rounded-lg border text-xs font-medium transition-colors
                     ${selected
-                      ? "bg-primary text-white border-primary"
-                      : "bg-transparent text-primary border-primary hover:bg-primary/10"}`}
+                        ? "bg-primary text-white border-primary"
+                        : "bg-transparent text-primary border-primary hover:bg-primary/10"}`}
                     style={{ minWidth: 48 }}
                     aria-pressed={selected}
                   >

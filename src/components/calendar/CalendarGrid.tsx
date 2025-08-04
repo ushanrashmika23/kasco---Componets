@@ -200,7 +200,7 @@ const CalendarGrid: React.FC<CalendarGridProps> = ({ events, onEventClick }) => 
                 ref={gridScrollRef}
                 className="overflow-x-auto overflow-y-auto scrollbar-none [scrollbar-width:none]"
                 style={{
-                    maxHeight: "calc(100vh - 260px)",
+                    maxHeight: "calc(100vh - 320px)",
                     msOverflowStyle: "none",
                     scrollbarWidth: "none",
                 }}

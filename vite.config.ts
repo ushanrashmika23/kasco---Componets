@@ -5,4 +5,8 @@ import tailwindcss from '@tailwindcss/vite'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), tailwindcss(),],
+  server: {
+    host: true, // or use your local IP like '192.168.1.10'
+    port: 5173, // optional
+  },
 })

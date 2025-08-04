@@ -179,7 +179,7 @@ const DeveloperPage: React.FC<DeveloperPageProps> = ({ onBack }) => {
                                 <p className="text-blue-800 mb-4">
                                     We value your feedback! Help us improve the KASCO Timetable System.
                                 </p>
-                                <div className="flex gap-4">
+                                {/* <div className="flex gap-4">
                                     <a
                                         href="mailto:kasco@kdu.ac.lk?subject=KASCO Feedback"
                                         className="bg-primary text-white px-6 py-2 rounded-lg hover:bg-primary-dark transition-colors"
@@ -192,7 +192,7 @@ const DeveloperPage: React.FC<DeveloperPageProps> = ({ onBack }) => {
                                     >
                                         Get Support
                                     </a>
-                                </div>
+                                </div> */}
                             </div>
                         </div>
 

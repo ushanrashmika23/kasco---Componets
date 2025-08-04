@@ -33,3 +33,34 @@
   --color-surface-hover: #f8fafc;  /* Light hover state */
   --color-background: #f8fafc;     /* Page background */
 }
+
+
+
+// Build a fully responsive React timetable calendar component.
+// Features:
+// - Weekly calendar view with scrollable horizontal and vertical layout.
+// - Days shown from Monday to Sunday, each in a fixed-width column (140px).
+// - Time slots from 12:00 AM to 11:00 PM on the left (not sticky).
+// - Events rendered in exact time slots using start/end time strings.
+// - Support for overlapping events with dynamic width + stacked display.
+// - Event box colors:
+//    - Past: gray gradient
+//    - Ongoing: gray gradient + animated bottom fill showing real-time progress
+//    - Upcoming: blue gradient
+// - Responsive layout: horizontal scroll on small screens, fits desktop screens wider than 1040px.
+// - Current day column highlighted.
+// - Red real-time line (TimetableTimeIndicator) shows exact current time position.
+// - Half-hour dashed markers for better accuracy.
+// - Uses Tailwind CSS utilities for layout, spacing, shadows, typography.
+// - No sticky time label (GMT column should scroll with grid).
+// - Scroll-sync the day header and grid horizontally using `useRef` and `useEffect`.
+// - Recalculate `currentTime` every 60s for live updates.
+// - Icons (Clock, MapPin) shown with Lucide.
+// - Each event card shows title, time, and location.
+// - Clicking an event triggers `onEventClick` callback.
+// - Smart helper functions:
+//    - `timeToMinutes`: Converts time strings to minutes
+//    - `eventsOverlap`: Detects overlapping events
+//    - `getEventState`: Returns if the event is 'past' | 'ongoing' | 'upcoming'
+//    - `getEventProgress`: Calculates percentage for ongoing event fill
+  

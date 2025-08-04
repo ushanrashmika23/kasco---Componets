@@ -29,7 +29,13 @@ const TimetableFilter: React.FC<TimetableFilterProps> = ({
   onApply,
   onClose,
 }) => {
-  const [localFilters, setLocalFilters] = useState<TimetableFilters>(filters || {});
+  // Initialize with all days selected if no days filter is provided
+  const initialFilters = {
+    ...filters,
+    days: filters.days || DAYS // Default to all days if none specified
+  };
+  
+  const [localFilters, setLocalFilters] = useState<TimetableFilters>(initialFilters);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>

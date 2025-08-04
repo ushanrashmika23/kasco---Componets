@@ -1,5 +1,5 @@
 import React from "react";
-import { Clock, MapPin, BookOpen, User, X } from "lucide-react";
+import { Clock, MapPin, BookOpen, User, X, Monitor } from "lucide-react";
 
 interface Props {
   event: {
@@ -15,6 +15,13 @@ interface Props {
 }
 
 const TimetableEventDetails: React.FC<Props> = ({ event, onClose, isMobile = false }) => {
+  // Helper function to get the appropriate icon for event type
+  const getEventTypeIcon = () => {
+    return event.type.toLowerCase() === 'practical' ? Monitor : BookOpen;
+  };
+
+  const EventTypeIcon = getEventTypeIcon();
+
   if (isMobile) {
     return (
       <>
@@ -46,7 +53,7 @@ const TimetableEventDetails: React.FC<Props> = ({ event, onClose, isMobile = fal
                   {event.title}
                 </h3>
                 <div className="inline-flex items-center">
-                  <BookOpen size={12} className="mr-1.5 text-white/90" />
+                  <EventTypeIcon size={12} className="mr-1.5 text-white/90" />
                   <p className="text-white/90 text-xs font-medium capitalize">
                     {event.type}
                   </p>
@@ -121,7 +128,7 @@ const TimetableEventDetails: React.FC<Props> = ({ event, onClose, isMobile = fal
             {event.title}
           </h3>
           <div className="inline-flex items-center">
-            <BookOpen size={12} className="mr-1.5 text-white/90" />
+            <EventTypeIcon size={12} className="mr-1.5 text-white/90" />
             <p className="text-white/90 text-xs font-medium capitalize">
               {event.type}
             </p>

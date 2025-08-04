@@ -12,10 +12,11 @@ export interface TimetableEvent {
     type: string;
     participantCount: number;
     intake: 39 | 40 | 41 | 42;
+    week: number;
 }
 
 const mockEvents: TimetableEvent[] = [
-    // Existing 21 events, now with participantCount and intake
+    // Existing 21 events, now with participantCount, intake, and week
     {
         id: 1,
         title: "Networking Basics",
@@ -27,6 +28,7 @@ const mockEvents: TimetableEvent[] = [
         type: "Lecture",
         participantCount: 60,
         intake: 39,
+        week: 5,
     },
     {
         id: 2,
@@ -39,6 +41,7 @@ const mockEvents: TimetableEvent[] = [
         type: "Lecture",
         participantCount: 55,
         intake: 40,
+        week: 5,
     },
     {
         id: 3,
@@ -51,6 +54,7 @@ const mockEvents: TimetableEvent[] = [
         type: "Lecture",
         participantCount: 48,
         intake: 41,
+        week: 5,
     },
     {
         id: 4,
@@ -63,6 +67,7 @@ const mockEvents: TimetableEvent[] = [
         type: "Lecture",
         participantCount: 52,
         intake: 42,
+        week: 5,
     },
     {
         id: 5,
@@ -75,6 +80,7 @@ const mockEvents: TimetableEvent[] = [
         type: "Lecture",
         participantCount: 50,
         intake: 39,
+        week: 5,
     },
     {
         id: 6,
@@ -87,6 +93,7 @@ const mockEvents: TimetableEvent[] = [
         type: "Practical",
         participantCount: 40,
         intake: 40,
+        week: 5,
     },
     {
         id: 7,
@@ -99,6 +106,7 @@ const mockEvents: TimetableEvent[] = [
         type: "Lecture",
         participantCount: 45,
         intake: 41,
+        week: 5,
     },
     {
         id: 8,
@@ -111,6 +119,7 @@ const mockEvents: TimetableEvent[] = [
         type: "Lecture",
         participantCount: 38,
         intake: 42,
+        week: 5,
     },
     {
         id: 9,
@@ -123,6 +132,7 @@ const mockEvents: TimetableEvent[] = [
         type: "Lecture",
         participantCount: 60,
         intake: 39,
+        week: 5,
     },
     {
         id: 10,
@@ -135,6 +145,7 @@ const mockEvents: TimetableEvent[] = [
         type: "Lecture",
         participantCount: 55,
         intake: 40,
+        week: 5,
     },
     {
         id: 11,
@@ -147,6 +158,7 @@ const mockEvents: TimetableEvent[] = [
         type: "Practical",
         participantCount: 30,
         intake: 41,
+        week: 5,
     },
     {
         id: 12,
@@ -159,6 +171,7 @@ const mockEvents: TimetableEvent[] = [
         type: "Lecture",
         participantCount: 42,
         intake: 42,
+        week: 5,
     },
     {
         id: 13,
@@ -171,6 +184,7 @@ const mockEvents: TimetableEvent[] = [
         type: "Lecture",
         participantCount: 50,
         intake: 39,
+        week: 5,
     },
     {
         id: 14,
@@ -183,6 +197,7 @@ const mockEvents: TimetableEvent[] = [
         type: "Lecture",
         participantCount: 60,
         intake: 40,
+        week: 5,
     },
     {
         id: 15,
@@ -195,6 +210,7 @@ const mockEvents: TimetableEvent[] = [
         type: "Lecture",
         participantCount: 48,
         intake: 41,
+        week: 5,
     },
     {
         id: 16,
@@ -207,6 +223,7 @@ const mockEvents: TimetableEvent[] = [
         type: "Lecture",
         participantCount: 52,
         intake: 42,
+        week: 5,
     },
     {
         id: 17,
@@ -219,6 +236,7 @@ const mockEvents: TimetableEvent[] = [
         type: "Lecture",
         participantCount: 40,
         intake: 39,
+        week: 5,
     },
     {
         id: 18,
@@ -231,6 +249,7 @@ const mockEvents: TimetableEvent[] = [
         type: "Lecture",
         participantCount: 45,
         intake: 40,
+        week: 5,
     },
     {
         id: 19,
@@ -243,6 +262,7 @@ const mockEvents: TimetableEvent[] = [
         type: "Lecture",
         participantCount: 38,
         intake: 41,
+        week: 5,
     },
     {
         id: 20,
@@ -255,6 +275,7 @@ const mockEvents: TimetableEvent[] = [
         type: "Lecture",
         participantCount: 60,
         intake: 42,
+        week: 5,
     },
     {
         id: 21,
@@ -267,6 +288,7 @@ const mockEvents: TimetableEvent[] = [
         type: "Lecture",
         participantCount: 55,
         intake: 39,
+        week: 5,
     },
     {
         id: 22,
@@ -279,6 +301,7 @@ const mockEvents: TimetableEvent[] = [
         type: "Lecture",
         participantCount: 58,
         intake: 42,
+        week: 5,
     },
     {
         id: 23,
@@ -291,6 +314,7 @@ const mockEvents: TimetableEvent[] = [
         type: "Lecture",
         participantCount: 40,
         intake: 40,
+        week: 5,
     },
     {
         id: 24,
@@ -303,6 +327,7 @@ const mockEvents: TimetableEvent[] = [
         type: "Lecture",
         participantCount: 44,
         intake: 39,
+        week: 5,
     },
     {
         id: 25,
@@ -315,6 +340,7 @@ const mockEvents: TimetableEvent[] = [
         type: "Lecture",
         participantCount: 49,
         intake: 42,
+        week: 5,
     },
     {
         id: 26,
@@ -327,6 +353,7 @@ const mockEvents: TimetableEvent[] = [
         type: "Practical",
         participantCount: 35,
         intake: 40,
+        week: 5,
     },
     {
         id: 27,
@@ -339,6 +366,7 @@ const mockEvents: TimetableEvent[] = [
         type: "Lecture",
         participantCount: 56,
         intake: 41,
+        week: 5,
     },
     {
         id: 28,
@@ -351,6 +379,7 @@ const mockEvents: TimetableEvent[] = [
         type: "Lecture",
         participantCount: 42,
         intake: 42,
+        week: 5,
     },
     {
         id: 29,
@@ -363,6 +392,7 @@ const mockEvents: TimetableEvent[] = [
         type: "Lecture",
         participantCount: 47,
         intake: 40,
+        week: 5,
     },
     {
         id: 30,
@@ -375,6 +405,7 @@ const mockEvents: TimetableEvent[] = [
         type: "Lecture",
         participantCount: 60,
         intake: 42,
+        week: 5,
     },
     {
         id: 31,
@@ -387,6 +418,33 @@ const mockEvents: TimetableEvent[] = [
         type: "Practical",
         participantCount: 30,
         intake: 39,
+        week: 5,
+    },
+    {
+        id: 32,
+        title: "IoT Systems",
+        day: "Sunday",
+        start: "1:00 PM",
+        end: "5:00 PM",
+        location: "Lab-3",
+        lecturer: "Mr. Kasun Fernando",
+        type: "Practical",
+        participantCount: 30,
+        intake: 42,
+        week: 5,
+    },
+    {
+        id: 33,
+        title: "IoT Systems",
+        day: "Sunday",
+        start: "5:10 PM",
+        end: "6:00 PM",
+        location: "Lab-3",
+        lecturer: "Mr. Kasun Fernando",
+        type: "Practical",
+        participantCount: 30,
+        intake: 42,
+        week: 5,
     },
 ];
 

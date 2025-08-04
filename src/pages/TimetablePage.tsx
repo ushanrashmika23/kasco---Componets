@@ -3,7 +3,9 @@ import mockEvents, { type TimetableEvent } from "../data/mockEvents";
 import TimetableFilter from "../components/TimetableFilter";
 import TimetableCalendar from "../components/TimetableCalendar";
 import TimetableEventDetails from "../components/TimetableEventDetails";
-import { Bell, Download, Filter, Menu, Search } from "lucide-react";
+import { Filter, Download } from "lucide-react";
+import { PageHeader, Button, IconButton } from "../components";
+import { TimetableHTMLExporter } from "../utils/TimetableHTMLExporter";
 
 // ================== TimetablePage Component START ==================
 interface TimetablePageProps {
@@ -39,8 +41,13 @@ const TimetablePage: React.FC<TimetablePageProps> = ({ onMenuClick }) => {
       const parsed = JSON.parse(saved);
       setFilters(parsed);
       setFilteredEvents(applyFilters(mockEvents, parsed, searchTerm));
+    } else {
+      // Default to all days selected if no saved filters
+      const defaultFilters = { days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"] };
+      setFilters(defaultFilters);
+      setFilteredEvents(applyFilters(mockEvents, defaultFilters, searchTerm));
     }
-  }, []);
+  }, [searchTerm]);
 
   // Filtering logic
   function applyFilters(
@@ -82,122 +89,67 @@ const TimetablePage: React.FC<TimetablePageProps> = ({ onMenuClick }) => {
   };
 
   // Handler for search
-  const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setSearchTerm(e.target.value);
+  const handleSearchChange = (value: string) => {
+    setSearchTerm(value);
+  };
+
+  // Handle download functionality using the HTML exporter utility
+  const handleDownload = () => {
+    TimetableHTMLExporter.downloadHTML({
+      events: filteredEvents,
+      filters,
+      searchTerm
+    });
   };
 
   return (
     <div className="w-full h-full flex flex-col p-4 lg:p-6 min-h-0">
       {/* ===== Header Section START ===== */}
-      <div className="mb-6 flex-shrink-0">
-        {/* First Row: Menu Button, Logo/Title, Search, and Notification Icon */}
-        <div className="flex justify-between items-center mb-4">
-          <div className="flex items-center flex-1">
-            {/* Mobile menu button */}
-            <button
-              className="lg:hidden mr-3 sm:mr-4 p-1.5 sm:p-2 rounded-lg hover:bg-neutral-100 transition-colors"
-              onClick={onMenuClick}
-            >
-              <Menu size={20} className="text-neutral-600 sm:w-6 sm:h-6" />
-            </button>
-
-            {/* Mobile Logo and KASCO text */}
-            <div className="flex items-center lg:hidden">
-              <img src="./kdu.png" alt="KDU Logo" className="h-6 sm:h-8 mr-2 sm:mr-3" />
-              <span className="font-bold text-lg sm:text-xl text-neutral-800">KASCO</span>
-            </div>
-
-            {/* Desktop Search - Full width on desktop, hidden on mobile */}
-            <div className="relative w-[60%] mr-4 hidden lg:block">
-              <Search
-                size={20}
-                className="absolute left-3 top-1/2 transform -translate-y-1/2 text-neutral-400"
-              />
-              <input
-                type="text"
-                className="w-full border-none pl-10 pr-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:bg-surface transition-all"
-                style={{ background: 'linear-gradient(to right, var(--color-neutral-100) 60%, transparent 100%)' }}
-                placeholder="Search"
-                value={searchTerm}
-                onChange={handleSearch}
-              />
-            </div>
-          </div>
-
-          {/* Right side icons */}
-          <div className="flex items-center space-x-1 sm:space-x-2">
-            {/* Mobile search icon only */}
-            <button
-              className="lg:hidden p-2 sm:p-3 bg-neutral-100 rounded-lg hover:bg-neutral-200 transition-colors"
-              onClick={() => setShowMobileSearch(!showMobileSearch)}
-            >
-              <Search size={18} className="text-neutral-400 sm:w-5 sm:h-5" />
-            </button>
-
-            <button className="text-neutral-400 hover:text-primary transition-colors p-1 sm:p-0">
-              <Bell size={20} className="sm:w-6 sm:h-6" />
-            </button>
-          </div>
-        </div>
-
-        {/* Mobile Search Box - Shows when search icon is clicked */}
-        {showMobileSearch && (
-          <div className="lg:hidden mt-4">
-            <div className="relative">
-              <Search
-                size={20}
-                className="absolute left-3 top-1/2 transform -translate-y-1/2 text-neutral-400"
-              />
-              <input
-                type="text"
-                className="w-full bg-neutral-100 border-none pl-10 pr-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:bg-surface transition-all text-sm sm:text-base"
-                placeholder="Search events..."
-                autoFocus
-                value={searchTerm}
-                onChange={handleSearch}
-              />
-            </div>
-          </div>
-        )}
-
-        {/* Second Row: Title and Buttons */}
-        <div className="flex flex-col gap-3 sm:flex-row sm:justify-between sm:items-center sm:gap-4">
-          <div className="flex items-center justify-between gap-2">
-            <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-neutral-800">Timetable</h2>
-            {/* Mobile: Filter icon button */}
-            <div className="flex items-center gap-5">
-              <button
-                className="flex items-center justify-center p-2 rounded-lg transition-colors bg-neutral-100 text-neutral-700 hover:bg-neutral-200 sm:hidden ml-2"
+      <PageHeader
+        title="Timetable"
+        onMenuClick={onMenuClick}
+        searchValue={searchTerm}
+        onSearchChange={handleSearchChange}
+        searchPlaceholder="Search events..."
+        showMobileSearch={showMobileSearch}
+        onToggleMobileSearch={() => setShowMobileSearch(!showMobileSearch)}
+        rightActions={
+          <>
+            {/* Mobile: Icon buttons */}
+            <div className="flex items-center gap-2 sm:hidden">
+              <IconButton
+                icon={Filter}
                 onClick={() => setShowFilter((p) => !p)}
+                variant="neutral"
                 aria-label="Filter"
-              >
-                <Filter size={20} />
-              </button>
-              {/* Mobile: Download icon button */}
-              <button
-                className="flex items-center justify-center p-2 rounded-lg transition-colors bg-[var(--color-success)] text-white hover:bg-[var(--color-success)]/90 sm:hidden ml-2"
+              />
+              <IconButton
+                icon={Download}
+                onClick={handleDownload}
+                variant="success"
                 aria-label="Download"
-              >
-                <Download size={20} />
-              </button>
+              />
             </div>
-          </div>
-          {/* Desktop: Full buttons */}
-          <div className="hidden sm:flex flex-row items-center space-x-2 lg:space-x-3">
-            <button
-              className="flex items-center justify-center px-4 lg:px-6 py-2.5 sm:py-3 bg-neutral-600 text-white rounded-lg hover:bg-neutral-700 transition-colors text-sm lg:text-base"
-              onClick={() => setShowFilter((p) => !p)}
-            >
-              <Filter className="mr-2" size={16} />
-              <span>Filter</span>
-            </button>
-            <button className="flex items-center justify-center px-4 lg:px-6 py-2.5 sm:py-3 bg-[var(--color-success)] text-white rounded-lg hover:bg-[var(--color-success)]/90 transition-colors text-sm lg:text-base">
-              <Download className="mr-2" size={16} />
-              <span>Download</span>
-            </button>
-          </div>
-        </div>
-      </div>
+            {/* Desktop: Full buttons */}
+            <div className="hidden sm:flex flex-row items-center space-x-2 lg:space-x-3">
+              <Button
+                icon={Filter}
+                variant="neutral"
+                onClick={() => setShowFilter((p) => !p)}
+              >
+                Filter
+              </Button>
+              <Button
+                icon={Download}
+                variant="success"
+                onClick={handleDownload}
+              >
+                Download
+              </Button>
+            </div>
+          </>
+        }
+      />
       {/* ===== Header Section END ===== */}
 
       {/* ===== Filter Section START ===== */}

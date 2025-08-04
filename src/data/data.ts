@@ -306,4 +306,13 @@ export const staff: StaffMember[] = [
         department: "Information Systems",
         faculty: "Faculty of Computing",
     },
+    {
+        name: "Mr. Sahan Perera",
+        occupation: "Assistant Lecturer",
+        location: "Room 239, FOC",
+        email: "sahanperera@kdu.ac.lk",
+        available: true,
+        department: "Information Systems",
+        faculty: "Faculty of Computing",
+    },
 ];

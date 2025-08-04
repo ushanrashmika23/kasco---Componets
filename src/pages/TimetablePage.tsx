@@ -44,7 +44,7 @@ const TimetablePage: React.FC<TimetablePageProps> = ({ onMenuClick }) => {
       setFilteredEvents(applyFilters(mockEvents, parsed, searchTerm));
     } else {
       // Default to all days selected and intake 42 if no saved filters
-      const defaultFilters = { 
+      const defaultFilters = {
         days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
         intake: "42"
       };
@@ -275,6 +275,7 @@ const TimetablePage: React.FC<TimetablePageProps> = ({ onMenuClick }) => {
         showMobileSearch={showMobileSearch}
         onToggleMobileSearch={() => setShowMobileSearch(!showMobileSearch)}
         selectedIntake={filters.intake}
+        onIntakeToggle={() => setShowFilter((prev) => !prev)}
         rightActions={
           <>
             {/* Mobile: Icon buttons */}

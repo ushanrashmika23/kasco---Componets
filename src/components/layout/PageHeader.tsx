@@ -13,6 +13,7 @@ interface PageHeaderProps {
     onToggleMobileSearch: () => void;
     rightActions?: React.ReactNode;
     selectedIntake?: string;
+    onIntakeToggle?: () => void;
 }
 
 const PageHeader: React.FC<PageHeaderProps> = ({
@@ -25,6 +26,7 @@ const PageHeader: React.FC<PageHeaderProps> = ({
     onToggleMobileSearch,
     rightActions,
     selectedIntake,
+    onIntakeToggle,
 }) => {
     return (
         <div className="mb-6 flex-shrink-0">
@@ -88,14 +90,18 @@ const PageHeader: React.FC<PageHeaderProps> = ({
 
             {/* Second Row: Title and Action Buttons */}
             <div className="flex flex-row justify-between items-center gap-4 mt-4">
-                <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-neutral-800 flex-1 min-w-0 flex items-end justify-between gap-3">
+                <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-neutral-800 flex-1 min-w-0 flex items-end gap-3">
                     {title}
                     {selectedIntake && (
-                        <p> <span className="text-base font-medium">
-                            Intake&nbsp;
-                        </span><span className="text-base font-medium text-primary">
-                                {selectedIntake}
-                            </span></p>
+                        <span
+                            className="border-1 border-primary/30 select-none cursor-pointer inline-block px-3 py-1 rounded-xl bg-primary/10 text-primary text-sm font-semibold align-middle hover:bg-primary/20 transition-colors"
+                            onClick={onIntakeToggle}
+                            tabIndex={0}
+                            role="button"
+                            aria-label="Toggle intake filter"
+                        >
+                            Intake {selectedIntake}
+                        </span>
                     )}
                 </h2>
                 {rightActions && (

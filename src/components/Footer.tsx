@@ -12,9 +12,9 @@ const Footer: React.FC<FooterProps> = ({ onDeveloperClick }) => {
                     onClick={onDeveloperClick}
                     className="text-primary hover:underline hover:text-primary-dark transition-colors cursor-pointer"
                 >
-                    Designed by Faculty&nbsp;
+                    Designed by&nbsp;
                 </button>
-                Of Computing | 2025 &copy;
+                Faculty Of Computing | 2025 &copy;
             </div>
         </footer>
     );

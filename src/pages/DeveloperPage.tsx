@@ -16,7 +16,7 @@ const DeveloperPage: React.FC<DeveloperPageProps> = ({ onBack }) => {
                         className="flex items-center gap-2 text-neutral-600 hover:text-primary transition-colors mb-6"
                     >
                         <ArrowLeft size={20} />
-                        <span className="font-medium">Back to Timetable</span>
+                        <span className="font-medium">Back to Home</span>
                     </button>
                 </div>
 
@@ -50,13 +50,14 @@ const DeveloperPage: React.FC<DeveloperPageProps> = ({ onBack }) => {
                                 {/* Developer 1 */}
                                 <div className="bg-neutral-50 rounded-lg p-6 border border-neutral-200">
                                     <div className="flex items-center gap-4 mb-4">
-                                        <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center">
-                                            <span className="text-xl font-bold text-primary">JD</span>
+                                        <div className="rounded-full overflow-hidden h-16 w-16 flex items-center justify-center">
+                                            {/* <span className="text-xl font-bold text-primary">JD</span> */}
+                                            <img src="./khv_sameera.jpg" alt="kvh_sameera" className='object-cover object-bottom h-16 w-16' />
                                         </div>
                                         <div>
-                                            <h3 className="text-lg font-semibold text-neutral-800">John Doe</h3>
-                                            <p className="text-primary font-medium">Lead Developer</p>
-                                            <p className="text-sm text-neutral-600">BSc Computing (Hons)</p>
+                                            <h3 className="text-lg font-semibold text-neutral-800">KHV Sameera</h3>
+                                            <p className="text-primary font-medium">Superviser</p>
+                                            <p className="text-sm text-neutral-600">MSc. in Information Technology Management</p>
                                         </div>
                                     </div>
                                     <p className="text-neutral-600 text-sm leading-relaxed">
@@ -73,13 +74,15 @@ const DeveloperPage: React.FC<DeveloperPageProps> = ({ onBack }) => {
                                 {/* Developer 2 */}
                                 <div className="bg-neutral-50 rounded-lg p-6 border border-neutral-200">
                                     <div className="flex items-center gap-4 mb-4">
-                                        <div className="w-16 h-16 bg-secondary/10 rounded-full flex items-center justify-center">
-                                            <span className="text-xl font-bold text-secondary">JS</span>
+                                        <div className="w-16 h-16 bg-secondary/10 rounded-full flex items-center justify-center overflow-hidden ">
+                                            {/* <span className="text-xl font-bold text-secondary">JS</span> */}
+                                            <img src="./kdu_rashmika.jpg" alt="kdu_rashmika" />
                                         </div>
                                         <div>
-                                            <h3 className="text-lg font-semibold text-neutral-800">Jane Smith</h3>
-                                            <p className="text-secondary font-medium">Backend Developer</p>
-                                            <p className="text-sm text-neutral-600">BSc Software Engineering</p>
+                                            <h3 className="text-lg font-semibold text-neutral-800">KDU Rashmika
+                                            </h3>
+                                            <p className="text-green-700 font-medium">Frontend Developer</p>
+                                            <p className="text-sm text-neutral-600">BSc. Software Engineering (Hons)</p>
                                         </div>
                                     </div>
                                     <p className="text-neutral-600 text-sm leading-relaxed">
@@ -100,9 +103,9 @@ const DeveloperPage: React.FC<DeveloperPageProps> = ({ onBack }) => {
                                             <span className="text-xl font-bold text-accent">AB</span>
                                         </div>
                                         <div>
-                                            <h3 className="text-lg font-semibold text-neutral-800">Alex Brown</h3>
+                                            <h3 className="text-lg font-semibold text-neutral-800">Sankha Kuruppu</h3>
                                             <p className="text-accent font-medium">Full Stack Developer</p>
-                                            <p className="text-sm text-neutral-600">BSc Information Systems</p>
+                                            <p className="text-sm text-neutral-600">BSc Computer Science (Hons)</p>
                                         </div>
                                     </div>
                                     <p className="text-neutral-600 text-sm leading-relaxed">
@@ -110,9 +113,9 @@ const DeveloperPage: React.FC<DeveloperPageProps> = ({ onBack }) => {
                                         Contributed to the PDF generation and filtering features.
                                     </p>
                                     <div className="flex flex-wrap gap-2 mt-3">
-                                        <span className="px-2 py-1 bg-purple-100 text-purple-700 rounded text-xs">Full Stack</span>
-                                        <span className="px-2 py-1 bg-purple-100 text-purple-700 rounded text-xs">PDF Gen</span>
-                                        <span className="px-2 py-1 bg-purple-100 text-purple-700 rounded text-xs">Testing</span>
+                                        <span className="px-2 py-1 bg-accent/20 text-accent rounded text-xs">Full Stack</span>
+                                        <span className="px-2 py-1 bg-accent/20 text-accent rounded text-xs">PDF Gen</span>
+                                        <span className="px-2 py-1 bg-accent/20 text-accent rounded text-xs">Testing</span>
                                     </div>
                                 </div>
 
@@ -123,9 +126,9 @@ const DeveloperPage: React.FC<DeveloperPageProps> = ({ onBack }) => {
                                             <span className="text-xl font-bold text-warning">MJ</span>
                                         </div>
                                         <div>
-                                            <h3 className="text-lg font-semibold text-neutral-800">Mike Johnson</h3>
+                                            <h3 className="text-lg font-semibold text-neutral-800">Meditha Dineth</h3>
                                             <p className="text-warning font-medium">Quality Assurance</p>
-                                            <p className="text-sm text-neutral-600">BSc Computing (Hons)</p>
+                                            <p className="text-sm text-neutral-600">BSc Computer Engineering (Hons)</p>
                                         </div>
                                     </div>
                                     <p className="text-neutral-600 text-sm leading-relaxed">
@@ -136,6 +139,28 @@ const DeveloperPage: React.FC<DeveloperPageProps> = ({ onBack }) => {
                                         <span className="px-2 py-1 bg-orange-100 text-orange-700 rounded text-xs">QA Testing</span>
                                         <span className="px-2 py-1 bg-orange-100 text-orange-700 rounded text-xs">Responsive</span>
                                         <span className="px-2 py-1 bg-orange-100 text-orange-700 rounded text-xs">A11y</span>
+                                    </div>
+                                </div>
+                                {/* Developer 5 */}
+                                <div className="bg-neutral-50 rounded-lg p-6 border border-neutral-200">
+                                    <div className="flex items-center gap-4 mb-4">
+                                        <div className="w-16 h-16 bg-purple-700/20 rounded-full flex items-center justify-center">
+                                            <span className="text-xl font-bold text-purple-700">MJ</span>
+                                        </div>
+                                        <div>
+                                            <h3 className="text-lg font-semibold text-neutral-800">Thenujaya Perera</h3>
+                                            <p className="text-purple-700 font-medium">Quality Assurance</p>
+                                            <p className="text-sm text-neutral-600">BSc Computer Science (Hons)</p>
+                                        </div>
+                                    </div>
+                                    <p className="text-neutral-600 text-sm leading-relaxed">
+                                        Ensures code quality and system reliability through comprehensive testing.
+                                        Also contributed to the responsive design and accessibility features.
+                                    </p>
+                                    <div className="flex flex-wrap gap-2 mt-3">
+                                        <span className="px-2 py-1 bg-purple-100 text-purple-700 rounded text-xs">QA Testing</span>
+                                        <span className="px-2 py-1 bg-purple-100 text-purple-700 rounded text-xs">Responsive</span>
+                                        <span className="px-2 py-1 bg-purple-100 text-purple-700 rounded text-xs">A11y</span>
                                     </div>
                                 </div>
                             </div>
@@ -151,8 +176,8 @@ const DeveloperPage: React.FC<DeveloperPageProps> = ({ onBack }) => {
                                     </div>
                                     <div>
                                         <h3 className="font-semibold">Email</h3>
-                                        <a href="mailto:kasco@kdu.ac.lk" className="text-primary hover:underline">
-                                            kasco@kdu.ac.lk
+                                        <a href="mailto:viraj.s@kdu.ac.lk" className="text-primary hover:underline">
+                                            viraj.s@kdu.ac.lk
                                         </a>
                                     </div>
                                 </div>
@@ -163,8 +188,8 @@ const DeveloperPage: React.FC<DeveloperPageProps> = ({ onBack }) => {
                                     </div>
                                     <div>
                                         <h3 className="font-semibold">Phone</h3>
-                                        <a href="tel:+94112345678" className="text-primary hover:underline">
-                                            +94 11 234 5678
+                                        <a href="tel:+94775816789" className="text-primary hover:underline">
+                                            +94 77 581 6789
                                         </a>
                                     </div>
                                 </div>

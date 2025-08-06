@@ -1,6 +1,6 @@
 import React from 'react';
 import { ArrowLeft, Mail, Phone, Users } from 'lucide-react';
-
+// import { Link } from 'react-router-dom';
 interface DeveloperPageProps {
     onBack: () => void;
 }
@@ -50,118 +50,115 @@ const DeveloperPage: React.FC<DeveloperPageProps> = ({ onBack }) => {
                                 {/* Developer 1 */}
                                 <div className="bg-neutral-50 rounded-lg p-6 border border-neutral-200">
                                     <div className="flex items-center gap-4 mb-4">
-                                        <div className="rounded-full overflow-hidden h-16 w-16 flex items-center justify-center">
-                                            {/* <span className="text-xl font-bold text-primary">JD</span> */}
-                                            <img src="./khv_sameera.jpg" alt="kvh_sameera" className='object-cover object-bottom h-16 w-16' />
+                                        <div className="rounded-full overflow-hidden h-16 w-16 flex items-center justify-center bg-primary/10">
+                                            <span className="text-xl font-bold text-primary">KS</span>
+                                            {/* <img src="./khv_sameera.jpg" alt="kvh_sameera" className='object-cover object-bottom h-16 w-16' /> */}
                                         </div>
                                         <div>
-                                            <h3 className="text-lg font-semibold text-neutral-800">KHV Sameera</h3>
+                                            <a href="https://foc.kdu.ac.lk/computer_science/mr-khv-sameera/" target='_blank' className='hover:underline'><h3 className="text-lg font-semibold text-neutral-800">KHV Sameera </h3></a>
                                             <p className="text-primary font-medium">Superviser</p>
                                             <p className="text-sm text-neutral-600">MSc. in Information Technology Management</p>
                                         </div>
                                     </div>
-                                    <p className="text-neutral-600 text-sm leading-relaxed">
-                                        Specialized in React development and UI/UX design. Responsible for the frontend
-                                        architecture and user experience of the KASCO system.
+                                    <p className="text-neutral-600 text-sm leading-relaxed text-j">
+                                        Specialized in full-stack development and UI/UX design. Responsible for the architecture of the KASCO system.
                                     </p>
-                                    <div className="flex flex-wrap gap-2 mt-3">
-                                        <span className="px-2 py-1 bg-blue-100 text-blue-700 rounded text-xs">React</span>
-                                        <span className="px-2 py-1 bg-blue-100 text-blue-700 rounded text-xs">TypeScript</span>
-                                        <span className="px-2 py-1 bg-blue-100 text-blue-700 rounded text-xs">UI/UX</span>
-                                    </div>
+                                    {/* <div className="flex flex-wrap gap-2 mt-3">
+                                        <span className="px-2 py-1 bg-blue-100 text-blue-700 rounded text-xs">Java</span>
+                                        <span className="px-2 py-1 bg-blue-100 text-blue-700 rounded text-xs">Spring-boot</span>
+                                    </div> */}
                                 </div>
 
                                 {/* Developer 2 */}
                                 <div className="bg-neutral-50 rounded-lg p-6 border border-neutral-200">
                                     <div className="flex items-center gap-4 mb-4">
-                                        <div className="w-16 h-16 bg-secondary/10 rounded-full flex items-center justify-center overflow-hidden ">
-                                            {/* <span className="text-xl font-bold text-secondary">JS</span> */}
-                                            <img src="./kdu_rashmika.jpg" alt="kdu_rashmika" />
+                                        <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center overflow-hidden ">
+                                            <span className="text-xl font-bold text-green-700">KR</span>
+                                            {/* <img src="./kdu_rashmika.jpg" alt="kdu_rashmika" /> */}
                                         </div>
                                         <div>
-                                            <h3 className="text-lg font-semibold text-neutral-800">KDU Rashmika
-                                            </h3>
+                                            <a href="https://github.com/ushanrashmika23" target='_blank' className='hover:underline'><h3 className="text-lg font-semibold text-neutral-800">KDU Rashmika</h3></a>
                                             <p className="text-green-700 font-medium">Frontend Developer</p>
                                             <p className="text-sm text-neutral-600">BSc. Software Engineering (Hons)</p>
                                         </div>
                                     </div>
                                     <p className="text-neutral-600 text-sm leading-relaxed">
-                                        Expert in system architecture and data management. Focused on building scalable
-                                        solutions and optimizing application performance.
+                                        Software Engineering undergraduate with expertise in front-end development.
+                                        Focuses on building scalable frontend solutions and optimizing KASCO's application performance.
                                     </p>
-                                    <div className="flex flex-wrap gap-2 mt-3">
-                                        <span className="px-2 py-1 bg-green-100 text-green-700 rounded text-xs">Node.js</span>
-                                        <span className="px-2 py-1 bg-green-100 text-green-700 rounded text-xs">Database</span>
+                                    {/* <div className="flex flex-wrap gap-2 mt-3">
+                                        <span className="px-2 py-1 bg-green-100 text-green-700 rounded text-xs">React</span>
+                                        <span className="px-2 py-1 bg-green-100 text-green-700 rounded text-xs">TypeScript</span>
                                         <span className="px-2 py-1 bg-green-100 text-green-700 rounded text-xs">API</span>
-                                    </div>
+                                    </div> */}
                                 </div>
 
-                                {/* Developer 3 */}
-                                <div className="bg-neutral-50 rounded-lg p-6 border border-neutral-200">
-                                    <div className="flex items-center gap-4 mb-4">
-                                        <div className="w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center">
-                                            <span className="text-xl font-bold text-accent">AB</span>
-                                        </div>
-                                        <div>
-                                            <h3 className="text-lg font-semibold text-neutral-800">Sankha Kuruppu</h3>
-                                            <p className="text-accent font-medium">Full Stack Developer</p>
-                                            <p className="text-sm text-neutral-600">BSc Computer Science (Hons)</p>
-                                        </div>
-                                    </div>
-                                    <p className="text-neutral-600 text-sm leading-relaxed">
-                                        Versatile developer with expertise in both frontend and backend technologies.
-                                        Contributed to the PDF generation and filtering features.
-                                    </p>
-                                    <div className="flex flex-wrap gap-2 mt-3">
-                                        <span className="px-2 py-1 bg-accent/20 text-accent rounded text-xs">Full Stack</span>
-                                        <span className="px-2 py-1 bg-accent/20 text-accent rounded text-xs">PDF Gen</span>
-                                        <span className="px-2 py-1 bg-accent/20 text-accent rounded text-xs">Testing</span>
-                                    </div>
-                                </div>
 
                                 {/* Developer 4 */}
                                 <div className="bg-neutral-50 rounded-lg p-6 border border-neutral-200">
                                     <div className="flex items-center gap-4 mb-4">
                                         <div className="w-16 h-16 bg-warning/20 rounded-full flex items-center justify-center">
-                                            <span className="text-xl font-bold text-warning">MJ</span>
+                                            <span className="text-xl font-bold text-warning">RM</span>
                                         </div>
                                         <div>
-                                            <h3 className="text-lg font-semibold text-neutral-800">Meditha Dineth</h3>
-                                            <p className="text-warning font-medium">Quality Assurance</p>
+                                            <a href="https://github.com/dinethmeditha" target='_blank' className='hover:underline'><h3 className="text-lg font-semibold text-neutral-800">RD Meditha </h3></a>
+                                            <p className="text-warning font-medium">Hardware Developer</p>
                                             <p className="text-sm text-neutral-600">BSc Computer Engineering (Hons)</p>
                                         </div>
                                     </div>
                                     <p className="text-neutral-600 text-sm leading-relaxed">
-                                        Ensures code quality and system reliability through comprehensive testing.
-                                        Also contributed to the responsive design and accessibility features.
+                                        Computer Engineering undergraduate developing IoT solutions for the KASCO project.
+                                        Built ESP32 lecturer availability system with potentiometer control and Wi-Fi status updates.
                                     </p>
-                                    <div className="flex flex-wrap gap-2 mt-3">
-                                        <span className="px-2 py-1 bg-orange-100 text-orange-700 rounded text-xs">QA Testing</span>
-                                        <span className="px-2 py-1 bg-orange-100 text-orange-700 rounded text-xs">Responsive</span>
+                                    {/* <div className="flex flex-wrap gap-2 mt-3">
+                                        <span className="px-2 py-1 bg-orange-100 text-orange-700 rounded text-xs">Arduino</span>
+                                        <span className="px-2 py-1 bg-orange-100 text-orange-700 rounded text-xs">ESP-32</span>
                                         <span className="px-2 py-1 bg-orange-100 text-orange-700 rounded text-xs">A11y</span>
+                                    </div> */}
+                                </div>
+                                {/* Developer 3 */}
+                                <div className="bg-neutral-50 rounded-lg p-6 border border-neutral-200">
+                                    <div className="flex items-center gap-4 mb-4">
+                                        <div className="w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center">
+                                            <span className="text-xl font-bold text-accent">SK</span>
+                                        </div>
+                                        <div>
+                                            <a href="https://github.com/Sankha-Kuruppu" target='_blank' className='hover:underline'><h3 className="text-lg font-semibold text-neutral-800">SM Kuruppu</h3></a>
+                                            <p className="text-accent font-medium">Backend Developer</p>
+                                            <p className="text-sm text-neutral-600">BSc Computer Science (Hons)</p>
+                                        </div>
                                     </div>
+                                    <p className="text-neutral-600 text-sm leading-relaxed">
+                                        Computer Science undergraduate developing backend systems and API architecture for the KASCO project.
+                                        Builds server-side solutions, database management, and API endpoints for real-time data processing.
+                                    </p>
+                                    {/* <div className="flex flex-wrap gap-2 mt-3">
+                                        <span className="px-2 py-1 bg-accent/10 text-accent rounded text-xs">Java</span>
+                                        <span className="px-2 py-1 bg-accent/20 text-accent rounded text-xs">PDF Gen</span>
+                                        <span className="px-2 py-1 bg-accent/20 text-accent rounded text-xs">Testing</span>
+                                    </div> */}
                                 </div>
                                 {/* Developer 5 */}
                                 <div className="bg-neutral-50 rounded-lg p-6 border border-neutral-200">
                                     <div className="flex items-center gap-4 mb-4">
                                         <div className="w-16 h-16 bg-purple-700/20 rounded-full flex items-center justify-center">
-                                            <span className="text-xl font-bold text-purple-700">MJ</span>
+                                            <span className="text-xl font-bold text-purple-700">SP</span>
                                         </div>
                                         <div>
-                                            <h3 className="text-lg font-semibold text-neutral-800">Thenujaya Perera</h3>
-                                            <p className="text-purple-700 font-medium">Quality Assurance</p>
+                                            <a href="https://github.com/ThenujayaPerera" target='_blank' className='hover:underline'><h3 className="text-lg font-semibold text-neutral-800">SST Perera</h3></a>
+                                            <p className="text-purple-700 font-medium">Backend Developer</p>
                                             <p className="text-sm text-neutral-600">BSc Computer Science (Hons)</p>
                                         </div>
                                     </div>
                                     <p className="text-neutral-600 text-sm leading-relaxed">
-                                        Ensures code quality and system reliability through comprehensive testing.
-                                        Also contributed to the responsive design and accessibility features.
+                                        Undergraduate studying Computer Science with focus on software development and system design.
+                                        Contributes to KASCO project through programming, testing, and technical documentation.
                                     </p>
-                                    <div className="flex flex-wrap gap-2 mt-3">
-                                        <span className="px-2 py-1 bg-purple-100 text-purple-700 rounded text-xs">QA Testing</span>
+                                    {/* <div className="flex flex-wrap gap-2 mt-3">
+                                        <span className="px-2 py-1 bg-purple-100 text-purple-700 rounded text-xs">Java</span>
                                         <span className="px-2 py-1 bg-purple-100 text-purple-700 rounded text-xs">Responsive</span>
                                         <span className="px-2 py-1 bg-purple-100 text-purple-700 rounded text-xs">A11y</span>
-                                    </div>
+                                    </div> */}
                                 </div>
                             </div>
                         </div>
@@ -225,7 +222,7 @@ const DeveloperPage: React.FC<DeveloperPageProps> = ({ onBack }) => {
                     </div>
                 </div>
             </div>
-        </div>
+        </div >
     );
 };
 
